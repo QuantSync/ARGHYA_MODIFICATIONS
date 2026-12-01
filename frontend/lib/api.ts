@@ -38,6 +38,7 @@ export interface Product {
   variants?: Variant[];
   colorOptions?: ColorOption[];
   razorpay_url?: string;
+  isSoldOut?: boolean;
 }
 
 export interface Variant {

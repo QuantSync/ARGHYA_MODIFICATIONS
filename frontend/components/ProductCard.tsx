@@ -26,6 +26,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyNow }) =
   const [isCODModalOpen, setIsCODModalOpen] = useState(false);
   const [isPODModalOpen, setIsPODModalOpen] = useState(false);
   const [isReviewsModalOpen, setIsReviewsModalOpen] = useState(false);
+  const [showSoldAlert, setShowSoldAlert] = useState(false);
+  const isSoldOut = Boolean(product.isSoldOut);
   const reviewSummary = getProductReviews(product.slug, product.name, product.category);
   const imageUrl = product.images?.[0] || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80';
 
@@ -70,6 +72,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyNow }) =
                 <span className="absolute top-3 left-3 bg-burgundy-800 dark:bg-ruby-800 text-cream-50 dark:text-amber-200 text-[10px] font-bold px-2.5 py-1 rounded tracking-widest uppercase">
                   Best Selling
                 </span>
+              )}
+              {isSoldOut && (
+                <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-1.5 text-center leading-tight shadow-md">
+                  All products of this category have been sold
+                </div>
               )}
             </Link>
 
@@ -134,25 +141,58 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyNow }) =
                 </div>
 
                 {/* Buy · Cash On Delivery */}
-                <BuyCODButton
-                  onClick={() => setIsCODModalOpen(true)}
-                  size="sm"
-                  fadeDelay={0}
-                  className="w-full"
-                />
+                {!isSoldOut && (
+                  <BuyCODButton
+                    onClick={() => setIsCODModalOpen(true)}
+                    size="sm"
+                    fadeDelay={0}
+                    className="w-full"
+                  />
+                )}
 
                 {/* Buy Now */}
                 <AnimatedButton
-                  onClick={() => onBuyNow?.(product)}
-                  className="w-full !px-3.5 !py-1.5 !text-xs font-bold !bg-amber-500 hover:!bg-amber-400 !text-stone-950 border-none shadow-md shadow-amber-500/25"
+                  onClick={() => {
+                    if (isSoldOut) {
+                      setShowSoldAlert(true);
+                      return;
+                    }
+                    onBuyNow?.(product);
+                  }}
+                  aria-disabled={isSoldOut || undefined}
+                  className={
+                    isSoldOut
+                      ? 'w-full !px-3.5 !py-1.5 !text-xs font-bold !bg-neutral-400 hover:!bg-neutral-400 !text-white border-none !cursor-not-allowed'
+                      : 'w-full !px-3.5 !py-1.5 !text-xs font-bold !bg-amber-500 hover:!bg-amber-400 !text-stone-950 border-none shadow-md shadow-amber-500/25'
+                  }
                 >
                   Buy Now
                 </AnimatedButton>
 
+                {isSoldOut && showSoldAlert && (
+                  <p
+                    role="alert"
+                    className="text-[11px] font-semibold text-red-600 dark:text-red-400 text-center bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded px-2 py-1.5 leading-snug"
+                  >
+                    This product has been currently sold
+                  </p>
+                )}
+
                 {/* Add to Shopping Bag */}
                 <AnimatedButton
-                  onClick={() => addItem(product)}
-                  className="!px-3.5 !py-1.5 !text-xs font-bold w-full"
+                  onClick={() => {
+                    if (isSoldOut) {
+                      setShowSoldAlert(true);
+                      return;
+                    }
+                    addItem(product);
+                  }}
+                  aria-disabled={isSoldOut || undefined}
+                  className={
+                    isSoldOut
+                      ? '!px-3.5 !py-1.5 !text-xs font-bold w-full !bg-neutral-300 hover:!bg-neutral-300 !text-neutral-600 !cursor-not-allowed border-none'
+                      : '!px-3.5 !py-1.5 !text-xs font-bold w-full'
+                  }
                 >
                   Add to Shopping Bag
                 </AnimatedButton>

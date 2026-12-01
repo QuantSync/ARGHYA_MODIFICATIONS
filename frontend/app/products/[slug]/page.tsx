@@ -118,6 +118,8 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   const [deliveryChecked, setDeliveryChecked] = useState<boolean>(false);
   const [isGiftCustomOpen, setIsGiftCustomOpen] = useState<boolean>(false);
   const [giftMessage, setGiftMessage] = useState<string>('');
+  const [showSoldAlert, setShowSoldAlert] = useState<boolean>(false);
+  const isSoldOut = Boolean(product.isSoldOut);
 
   // ── Mystery Jar: size-based payment URL ────────────────────────────────────
   const isMysteryJar = product.slug === 'mystery-jar';
@@ -245,6 +247,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                     PRODUCT OUT OF STOCK
                   </span>
                 </div>
+              </div>
+            )}
+            {isSoldOut && (
+              <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2.5 text-center shadow-lg">
+                All products of this category have been sold
               </div>
             )}
           </div>
@@ -502,35 +509,68 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           </div>
 
           {/* 7. Add To Cart | Buy Now */}
+          {isSoldOut && (
+            <div className="w-full px-4 py-2.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide text-center shadow-sm">
+              All products of this category have been sold
+            </div>
+          )}
           <div className="flex gap-3">
             <button
               type="button"
-              onClick={() => addItem(product, {
-                id: `v-${product.slug}-${selectedColorIdx}`,
-                product_id: product.id,
-                size: selectedSize,
-                color: activeColorOption?.colorName || 'Default',
-                sku: `ARG-${product.slug.toUpperCase()}`,
-                quantity_avail: 15
-              })}
-              className="flex-1 bg-white dark:bg-transparent border border-neutral-300 dark:border-neutral-600 hover:border-black dark:hover:border-white text-neutral-900 dark:text-white py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all"
+              onClick={() => {
+                if (isSoldOut) {
+                  setShowSoldAlert(true);
+                  return;
+                }
+                addItem(product, {
+                  id: `v-${product.slug}-${selectedColorIdx}`,
+                  product_id: product.id,
+                  size: selectedSize,
+                  color: activeColorOption?.colorName || 'Default',
+                  sku: `ARG-${product.slug.toUpperCase()}`,
+                  quantity_avail: 15
+                });
+              }}
+              aria-disabled={isSoldOut || undefined}
+              className={
+                isSoldOut
+                  ? 'flex-1 bg-neutral-300 dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide cursor-not-allowed'
+                  : 'flex-1 bg-white dark:bg-transparent border border-neutral-300 dark:border-neutral-600 hover:border-black dark:hover:border-white text-neutral-900 dark:text-white py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all'
+              }
             >
               Add To Cart
             </button>
             <button
               type="button"
               onClick={() => {
+                if (isSoldOut) {
+                  setShowSoldAlert(true);
+                  return;
+                }
                 if (isMysteryJar && mysteryJarPaymentUrl) {
                   window.location.href = mysteryJarPaymentUrl;
                   return;
                 }
                 setIsBuyNowChoiceOpen(true);
               }}
-              className="flex-1 bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm"
+              aria-disabled={isSoldOut || undefined}
+              className={
+                isSoldOut
+                  ? 'flex-1 bg-neutral-400 dark:bg-neutral-600 text-white dark:text-neutral-200 py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide cursor-not-allowed'
+                  : 'flex-1 bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 py-3.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm'
+              }
             >
               Buy Now
             </button>
           </div>
+          {isSoldOut && showSoldAlert && (
+            <p
+              role="alert"
+              className="text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded-md px-3 py-2 text-center"
+            >
+              This product has been currently sold
+            </p>
+          )}
 
           {/* 8. Payment Logos */}
           <PaymentLogosRow />

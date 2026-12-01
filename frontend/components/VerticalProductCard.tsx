@@ -41,6 +41,8 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
   const [isPODModalOpen, setIsPODModalOpen] = useState(false);
   const [isReviewsModalOpen, setIsReviewsModalOpen] = useState(false);
   const [isAddedSuccess, setIsAddedSuccess] = useState(false);
+  const [showSoldAlert, setShowSoldAlert] = useState(false);
+  const isSoldOut = Boolean(product.isSoldOut);
 
   useEffect(() => {
     setMounted(true);
@@ -77,12 +79,20 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
   const isEven = index % 2 === 0;
 
   const handleAddToCart = () => {
+    if (isSoldOut) {
+      setShowSoldAlert(true);
+      return;
+    }
     addItem(activeProduct);
     setIsAddedSuccess(true);
     setTimeout(() => setIsAddedSuccess(false), 2000);
   };
 
   const handleBuyNowClick = () => {
+    if (isSoldOut) {
+      setShowSoldAlert(true);
+      return;
+    }
     const rzpUrl = (product as any).razorpay_url as string | undefined;
     if (rzpUrl) {
       window.open(rzpUrl, '_blank', 'noopener,noreferrer');
@@ -172,6 +182,13 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
                       </span>
                     )}
                   </div>
+
+                  {/* Sold out category label — red banner */}
+                  {isSoldOut && (
+                    <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2 text-center shadow-lg">
+                      All products of this category have been sold
+                    </div>
+                  )}
                 </Link>
               </CardShiningBorder>
             </BulgeWidget>
@@ -291,12 +308,23 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
 
             {/* ── ACTION BUTTONS: Add To Cart & Buy Now (Matching Individual Catalogue Page) ── */}
             <div className="flex flex-col gap-3 pt-2">
+              {isSoldOut && (
+                <div className="w-full px-4 py-2.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide text-center shadow-sm">
+                  All products of this category have been sold
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row gap-3 w-full">
                 {/* Add To Cart */}
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex-1 bg-white dark:bg-transparent border-2 border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm active:scale-[0.99]"
+                  aria-disabled={isSoldOut || undefined}
+                  className={
+                    isSoldOut
+                      ? 'flex-1 bg-neutral-300 dark:bg-neutral-700 border-2 border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed'
+                      : 'flex-1 bg-white dark:bg-transparent border-2 border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm active:scale-[0.99]'
+                  }
                 >
                   <ShoppingBag size={16} />
                   <span>{isAddedSuccess ? 'Added to Cart ✓' : 'Add To Cart'}</span>
@@ -306,19 +334,35 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
                 <button
                   type="button"
                   onClick={handleBuyNowClick}
-                  className="flex-1 bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-lg cursor-pointer active:scale-[0.99]"
+                  aria-disabled={isSoldOut || undefined}
+                  className={
+                    isSoldOut
+                      ? 'flex-1 bg-neutral-400 dark:bg-neutral-600 text-white dark:text-neutral-200 py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed hover:bg-neutral-400 dark:hover:bg-neutral-600'
+                      : 'flex-1 bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 py-3.5 sm:py-4 rounded-md font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-lg cursor-pointer active:scale-[0.99]'
+                  }
                 >
                   <span>Buy Now</span>
                 </button>
               </div>
 
+              {isSoldOut && showSoldAlert && (
+                <p
+                  role="alert"
+                  className="text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded-md px-3 py-2 text-center"
+                >
+                  This product has been currently sold
+                </p>
+              )}
+
               {/* Cash On Delivery Dedicated Button */}
-              <BuyCODButton
-                onClick={() => setIsCODModalOpen(true)}
-                size="lg"
-                fadeDelay={0.1}
-                className="w-full"
-              />
+              {!isSoldOut && (
+                <BuyCODButton
+                  onClick={() => setIsCODModalOpen(true)}
+                  size="lg"
+                  fadeDelay={0.1}
+                  className="w-full"
+                />
+              )}
             </div>
 
             {/* ── Trust Badges Image (Same as Individual Product Page) ── */}

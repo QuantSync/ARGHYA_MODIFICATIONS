@@ -16,6 +16,7 @@ export interface CatalogProduct {
   razorpay_url?: string;
   razorpay_url_medium?: string;
   razorpay_url_large?: string;
+  isSoldOut?: boolean;
 }
 
 export const PRODUCTS_CATALOG: Record<string, CatalogProduct> = {
@@ -2029,6 +2030,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/bellissima_golden_bow_bangle/bellissima_golden_bow_bangle_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'obsidian-elegance-bracelet': {
@@ -2072,6 +2074,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/obsidian_elegance_bracelet/obsidian_elegance_bracelet_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'solenne-classic-gold-cuff': {
@@ -2115,6 +2118,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/solenne_classic_gold_cuff/solenne_classic_gold_cuff_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'papillon-butterfly-charm-bracelet': {
@@ -2158,6 +2162,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/papillon_butterfly_charm_bracelet/papillon_butterfly_charm_bracelet_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'mon-amour-heart-bracelet': {
@@ -2201,6 +2206,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/mon_amour_heart_bracelet/mon_amour_heart_bracelet_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'seraphina-heartline-bracelet': {
@@ -2244,6 +2250,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/seraphina_heartline_bracelet/seraphina_heartline_bracelet_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   'amorella-heart-enamel-bracelet': {
@@ -2328,6 +2335,7 @@ Care Tip: To maintain the beauty and finish of your bracelet, avoid direct conta
       '/images/anti_tarnish_bracelets/crystelle_blossom_cuff_bracelet/crystelle_blossom_cuff_bracelet_1.png',
     ],
     sizes: ['Free Size (Adjustable)'],
+    isSoldOut: true,
   },
 
   // ── ANTI TARNISH -> OXIDIZED EARRINGS ──

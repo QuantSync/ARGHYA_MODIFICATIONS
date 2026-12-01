@@ -12,6 +12,7 @@ interface DiscountedProduct extends CatalogProduct {
 
 export const MaxDiscountProductsSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
+  const [soldAlertSlugs, setSoldAlertSlugs] = useState<Record<string, boolean>>({});
 
   // Compute products with highest discount sorted in descending order
   const discountedProducts = useMemo(() => {
@@ -146,6 +147,13 @@ export const MaxDiscountProductsSection: React.FC = () => {
                         : 'Hot Deal'}
                     </span>
                   </div>
+
+                  {/* Sold out category label — red banner */}
+                  {product.isSoldOut && (
+                    <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-1.5 text-center leading-tight shadow-md">
+                      All products of this category have been sold
+                    </div>
+                  )}
                 </Link>
 
                 {/* Details */}
@@ -180,7 +188,30 @@ export const MaxDiscountProductsSection: React.FC = () => {
                     </div>
 
                     {/* Direct Buy Now / Razorpay or Product Page */}
-                    {product.razorpay_url ? (
+                    {product.isSoldOut ? (
+                      <div className="flex flex-col gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setSoldAlertSlugs((prev) => ({ ...prev, [product.slug]: true }));
+                          }}
+                          aria-disabled="true"
+                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-neutral-400 dark:bg-neutral-600 text-white dark:text-neutral-200 text-xs font-semibold tracking-wider uppercase cursor-not-allowed"
+                        >
+                          <ShoppingBag size={13} />
+                          <span>Buy Now</span>
+                        </button>
+                        {soldAlertSlugs[product.slug] && (
+                          <p
+                            role="alert"
+                            className="text-[11px] font-semibold text-red-600 dark:text-red-400 text-center bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded px-2 py-1 leading-snug"
+                          >
+                            This product has been currently sold
+                          </p>
+                        )}
+                      </div>
+                    ) : product.razorpay_url ? (
                       <a
                         href={product.razorpay_url}
                         target="_blank"

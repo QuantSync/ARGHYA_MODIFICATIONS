@@ -8,7 +8,7 @@
  * in a new tab. Otherwise it navigates to the product detail page.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product } from '../lib/api';
@@ -24,9 +24,11 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
   index,
   onBuyNow,
 }) => {
+  const [showSoldAlert, setShowSoldAlert] = useState(false);
   const hasImage  = Boolean(product.images?.[0]?.trim());
   const mainImage = product.images?.[0] || '';
   const razorUrl  = (product as Product & { razorpay_url?: string }).razorpay_url;
+  const isSoldOut = Boolean(product.isSoldOut);
 
   const discountPct =
     product.compare_at_price && product.price < product.compare_at_price
@@ -38,6 +40,11 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
   const handleBuyNow = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (isMysteryJar) return;
+    if (isSoldOut) {
+      e.stopPropagation();
+      setShowSoldAlert(true);
+      return;
+    }
     if (onBuyNow) {
       onBuyNow(product);
     } else if (razorUrl) {
@@ -94,10 +101,17 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
         )}
 
         {/* Combo badge — bottom-left */}
-        {product.combo_price && (
+        {product.combo_price && !isSoldOut && (
           <span className="absolute bottom-0 left-0 bg-black text-white text-[10px] font-bold px-2.5 py-1.5 uppercase tracking-wider z-10">
             BUY 2 @ ₹{product.combo_price.toLocaleString('en-IN')}
           </span>
+        )}
+
+        {/* Sold out category label — red banner */}
+        {isSoldOut && (
+          <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-1.5 text-center leading-tight shadow-md">
+            All products of this category have been sold
+          </div>
         )}
 
         {/* Category badge — top-right (omit for combos and hot deals) */}
@@ -109,34 +123,53 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
       </Link>
 
       {/* ── Info Section ── */}
-      <div className="flex flex-col gap-2 p-3">
-        {/* Product name */}
-        <Link href={`/products/${product.slug}`}>
-          <h3 className="text-sm font-semibold text-black dark:text-white leading-snug line-clamp-2 hover:underline underline-offset-2">
-            {product.name}
-          </h3>
-        </Link>
+      <div className="flex flex-col flex-1 justify-between gap-2 p-3">
+        <div className="flex flex-col gap-2">
+          {/* Product name */}
+          <Link href={`/products/${product.slug}`}>
+            <h3 className="text-sm font-semibold text-black dark:text-white leading-snug line-clamp-2 hover:underline underline-offset-2">
+              {product.name}
+            </h3>
+          </Link>
 
-        {/* Price row */}
-        <div className="flex items-baseline gap-2 flex-wrap">
-          <span className="text-base font-bold text-black dark:text-white">
-            ₹{product.price.toLocaleString('en-IN')}
-          </span>
-          {product.compare_at_price && (
-            <span className="text-xs text-neutral-400 line-through">
-              ₹{product.compare_at_price.toLocaleString('en-IN')}
+          {/* Price row */}
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-base font-bold text-black dark:text-white">
+              ₹{product.price.toLocaleString('en-IN')}
             </span>
-          )}
+            {product.compare_at_price && (
+              <span className="text-xs text-neutral-400 line-through">
+                ₹{product.compare_at_price.toLocaleString('en-IN')}
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* ── Buy Now button ── */}
-        <button
-          onClick={handleBuyNow}
-          aria-label={`Buy Now — ${product.name}`}
-          className="w-full mt-1 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-widest py-3 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-black dark:focus-visible:outline-white"
-        >
-          Buy Now
-        </button>
+        <div className="flex flex-col gap-1.5 mt-1">
+          {/* ── Buy Now button ── */}
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            aria-label={isSoldOut ? `Sold Out — ${product.name}` : `Buy Now — ${product.name}`}
+            aria-disabled={isSoldOut || undefined}
+            className={
+              isSoldOut
+                ? 'w-full bg-neutral-400 dark:bg-neutral-600 text-white dark:text-neutral-200 text-xs font-bold uppercase tracking-widest py-3 cursor-not-allowed hover:bg-neutral-400 dark:hover:bg-neutral-600 transition-colors duration-200'
+                : 'w-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-widest py-3 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-black dark:focus-visible:outline-white'
+            }
+          >
+            Buy Now
+          </button>
+
+          {isSoldOut && showSoldAlert && (
+            <p
+              role="alert"
+              className="text-[11px] font-semibold text-red-600 dark:text-red-400 text-center bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded px-2 py-1.5 leading-snug"
+            >
+              This product has been currently sold
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
