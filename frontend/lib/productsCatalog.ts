@@ -4385,6 +4385,7 @@ Pair floral charm with geometric sparkle in this curated anti-tarnish duo! Featu
       '/images/modern_earrings/crystal_square_radiance_studs/crystal_square_radiance_studs_1.png',
     ],
     sizes: ['Free Size'],
+    razorpay_url: 'https://rzp.io/rzp/aureilapetalcharmbraceletcombo',
   },
 
   'amoura-heartbeat-bracelet-and-heartbeat-crystal-loop-earrings': {
@@ -4415,6 +4416,7 @@ A romantic duo made to steal hearts! Combines the dual-heart Amoura Heartbeat Br
       '/images/modern_earrings/heartbeat_crystal_loop_earrings/heartbeat_crystal_loop_earrings_1.png',
     ],
     sizes: ['Free Size'],
+    razorpay_url: 'https://rzp.io/rzp/aurmorabraceletheartbeatearcom',
   },
 
   'florielle-blossom-bracelet-and-golden-pearl-halo-earrings': {
@@ -4445,6 +4447,7 @@ Floral radiance meets pearl elegance! Pairs the multi-layered Florielle Blossom 
       '/images/modern_earrings/golden_pearl_halo_earrings/golden_pearl_halo_earrings_1.png',
     ],
     sizes: ['Free Size'],
+    razorpay_url: 'https://rzp.io/rzp/frorillebraceletgoldenpearlcom',
   },
 
   'infinity-grace-bracelet-and-pearl-bow-sparkle-studs': {
@@ -4475,6 +4478,7 @@ Minimal grace with a playful pearl finish! Combines the sleek Infinity Grace Bra
       '/images/modern_earrings/pearl_bow_sparkle_studs/pearl_bow_sparkle_studs_1.png',
     ],
     sizes: ['Free Size'],
+    razorpay_url: 'https://rzp.io/rzp/infinitybraceletpearlstudscomb',
   },
 
   'mariposa-pearl-butterfly-bracelet-and-golden-butterfly-dreams-gold-plated-earrings': {
@@ -4506,6 +4510,7 @@ Our Best-Selling Butterfly Edit! Pairs the delicate Mariposa Pearl Butterfly Bra
     ],
     sizes: ['Free Size'],
     isBestSelling: true,
+    razorpay_url: 'https://rzp.io/rzp/mariposabraceletgoldenearrings',
   },
 
   'aquila-wave-crystal-cuff-and-ivory-petal-bloom-earrings': {
@@ -4537,6 +4542,7 @@ A Best-Selling statement pairing! Matches the sculptural sparkle of the Aquila W
     ],
     sizes: ['Free Size'],
     isBestSelling: true,
+    razorpay_url: 'https://rzp.io/rzp/aquilacuffivoryearringscombo',
   },
 
   'roselle-butterfly-charm-bracelet-and-ruby-maroon-petal-studs': {
@@ -4567,6 +4573,7 @@ Bold colour meets golden charm! Combines the exquisite Roselle Butterfly Charm B
       '/images/modern_earrings/ruby_maroon_petal_studs/ruby_maroon_petal_studs_1.png',
     ],
     sizes: ['Free Size'],
+    razorpay_url: 'https://rzp.io/rzp/butterflybraceletrubystudscomb',
   },
 
   'everluxe-infinity-bracelet-and-crystal-butterfly-gleam-studs': {
@@ -4598,6 +4605,7 @@ A Best-Selling radiant pairing! Features the sculptural Everluxe Infinity Bracel
     ],
     sizes: ['Free Size'],
     isBestSelling: true,
+    razorpay_url: 'https://rzp.io/rzp/everluxebraceletcrystalstudsco',
   },
 
   'elara-wave-crystal-bracelet-and-midnight-triple-heart-drops': {
@@ -4629,6 +4637,7 @@ An iconic Best-Selling evening luxury duo! Pairs the fluid crystal sparkle of th
     ],
     sizes: ['Free Size'],
     isBestSelling: true,
+    razorpay_url: 'https://rzp.io/rzp/elarabraceletmidnightdropscomb',
   },
 
   'ivory-wings-butterfly-bracelet-and-golden-pearl-loop-studs': {
@@ -4660,6 +4669,7 @@ A Best-Selling ivory & pearl pairing! Features the enchanting Ivory Wings Butter
     ],
     sizes: ['Free Size'],
     isBestSelling: true,
+    razorpay_url: 'https://rzp.io/rzp/ivorybraceletgoldenstudscombo',
   },
 
 

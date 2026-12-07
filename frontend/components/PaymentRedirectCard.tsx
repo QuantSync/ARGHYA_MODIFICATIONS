@@ -150,6 +150,16 @@ export const PaymentRedirectCard: React.FC<PaymentRedirectCardProps> = ({
       'golden-pretty-combo':           'https://rzp.io/rzp/goldenpreetycombo',
       'golden-pearl-hoop-combo':       'https://rzp.io/rzp/goldenpearlandhoopcombo',
       'white-red-petal-studs-combo':   'https://rzp.io/rzp/whiteandredpetalstudscombo',
+      'aurelia-petal-charm-bracelet-and-crystal-square-radiance-studs': 'https://rzp.io/rzp/aureilapetalcharmbraceletcombo',
+      'amoura-heartbeat-bracelet-and-heartbeat-crystal-loop-earrings':  'https://rzp.io/rzp/aurmorabraceletheartbeatearcom',
+      'florielle-blossom-bracelet-and-golden-pearl-halo-earrings':      'https://rzp.io/rzp/frorillebraceletgoldenpearlcom',
+      'infinity-grace-bracelet-and-pearl-bow-sparkle-studs':            'https://rzp.io/rzp/infinitybraceletpearlstudscomb',
+      'mariposa-pearl-butterfly-bracelet-and-golden-butterfly-dreams-gold-plated-earrings': 'https://rzp.io/rzp/mariposabraceletgoldenearrings',
+      'aquila-wave-crystal-cuff-and-ivory-petal-bloom-earrings':        'https://rzp.io/rzp/aquilacuffivoryearringscombo',
+      'roselle-butterfly-charm-bracelet-and-ruby-maroon-petal-studs':   'https://rzp.io/rzp/butterflybraceletrubystudscomb',
+      'everluxe-infinity-bracelet-and-crystal-butterfly-gleam-studs':   'https://rzp.io/rzp/everluxebraceletcrystalstudsco',
+      'elara-wave-crystal-bracelet-and-midnight-triple-heart-drops':    'https://rzp.io/rzp/elarabraceletmidnightdropscomb',
+      'ivory-wings-butterfly-bracelet-and-golden-pearl-loop-studs':     'https://rzp.io/rzp/ivorybraceletgoldenstudscombo',
 
       // ── Anti Tarnish Modern Earrings ──────────────────────────────────────
       'celeste-pearl-cascade-earrings':              'https://rzp.io/rzp/celestepearlcascadeearings',
