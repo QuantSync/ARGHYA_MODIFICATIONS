@@ -231,7 +231,7 @@ function ProductsPageContent() {
       return true;
     }
     if (selectedCategory === 'Best Sellers')
-      return product.price >= 1500 || product.slug.includes('toggle') || product.slug.includes('clover') || product.slug.includes('nazare-evil-eye');
+      return product.isBestSelling || product.price >= 1500 || product.slug.includes('toggle') || product.slug.includes('clover') || product.slug.includes('nazare-evil-eye');
     if (selectedCategory === 'Hot Deals')
       return product.category === 'Hot Deals';
     // "All" main category
@@ -250,7 +250,29 @@ function ProductsPageContent() {
   return (
     <div className="w-full">
       {/* ── Top Edge-to-Edge Hero Banner ── */}
-      {selectedCategory === 'Anti Tarnish' ? (
+      {selectedCategory === 'Hot Deals' ? (
+        <div
+          className="w-full bg-[#4c070a] border-b border-[#3a0507] cursor-pointer overflow-hidden"
+          onClick={() => {
+            const el = document.getElementById('anti-tarnish-catalog-view');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+          title="UPTO 60% OFF ON COMBOS — Hot Deals"
+        >
+          <img
+            src="/images/banners/banner_hot_deals_combos_3x.png"
+            srcSet="/images/banners/banner_hot_deals_combos.png 1024w, /images/banners/banner_hot_deals_combos_2x.png 2048w, /images/banners/banner_hot_deals_combos_3x.png 3072w"
+            sizes="100vw"
+            alt="UPTO 60% OFF ON COMBOS - Hot Deals"
+            width={3072}
+            height={1149}
+            decoding="async"
+            fetchPriority="high"
+            className="block w-full h-auto object-contain select-none"
+            draggable={false}
+          />
+        </div>
+      ) : selectedCategory === 'Anti Tarnish' ? (
         <div className="w-full border-b border-[#470813]">
           <BannerSlideshow
             slides={ANTI_TARNISH_BANNER_SLIDES}

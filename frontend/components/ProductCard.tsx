@@ -68,7 +68,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyNow }) =
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
-              {product.compare_at_price && (
+              {(product.isBestSelling || product.compare_at_price) && (
                 <span className="absolute top-3 left-3 bg-burgundy-800 dark:bg-ruby-800 text-cream-50 dark:text-amber-200 text-[10px] font-bold px-2.5 py-1 rounded tracking-widest uppercase">
                   Best Selling
                 </span>

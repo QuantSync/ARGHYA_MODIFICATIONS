@@ -27,8 +27,10 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
   const [showSoldAlert, setShowSoldAlert] = useState(false);
   const hasImage  = Boolean(product.images?.[0]?.trim());
   const mainImage = product.images?.[0] || '';
+  const secondImage = product.images?.[1]?.trim() ? product.images[1] : null;
   const razorUrl  = (product as Product & { razorpay_url?: string }).razorpay_url;
   const isSoldOut = Boolean(product.isSoldOut);
+  const isBestSelling = Boolean(product.isBestSelling);
 
   const discountPct =
     product.compare_at_price && product.price < product.compare_at_price
@@ -70,20 +72,45 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
         tabIndex={-1}
       >
         {hasImage ? (
-          <Image
-            src={mainImage}
-            alt={
-              product.category === 'Anti Tarnish'
-                ? `${product.name} - Anti-Tarnish Fine Jewelry`
-                : product.category === 'Hot Deals' || product.subcategory === 'Combos'
-                ? `${product.name} - Exclusive Hot Deal`
-                : `${product.name} - 925 Sterling Silver`
-            }
-            fill
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            priority={index < 4}
-          />
+          <>
+            <Image
+              src={mainImage}
+              alt={
+                product.category === 'Anti Tarnish'
+                  ? `${product.name} - Anti-Tarnish Fine Jewelry`
+                  : product.category === 'Hot Deals' || product.subcategory === 'Combos'
+                  ? `${product.name} - Exclusive Hot Deal`
+                  : `${product.name} - 925 Sterling Silver`
+              }
+              fill
+              className={`object-cover object-center transition-all duration-500 ${
+                secondImage ? 'group-hover:opacity-0 group-hover:scale-105' : 'group-hover:scale-105'
+              }`}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              priority={index < 4}
+            />
+            {secondImage && (
+              <Image
+                src={secondImage}
+                alt={`${product.name} - Pair View`}
+                fill
+                className="object-cover object-center opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              />
+            )}
+            {/* Combo inset preview showing second item at a glance */}
+            {secondImage && !isSoldOut && (
+              <div className="absolute bottom-2 right-2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden border-2 border-white shadow-lg bg-white transition-opacity duration-300 group-hover:opacity-0">
+                <Image
+                  src={secondImage}
+                  alt={`${product.name} included pair`}
+                  fill
+                  className="object-cover object-center"
+                  sizes="48px"
+                />
+              </div>
+            )}
+          </>
         ) : (
           /* Placeholder when no image is uploaded yet */
           <div className="absolute inset-0 bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200 dark:from-neutral-900 dark:to-neutral-950 flex flex-col items-center justify-center px-4 text-center">
@@ -114,12 +141,19 @@ export const HorizontalProductCard: React.FC<HorizontalProductCardProps> = ({
           </div>
         )}
 
-        {/* Category badge — top-right (omit for combos and hot deals) */}
-        {product.category !== 'Hot Deals' && product.subcategory !== 'Combos' && (
-          <span className="absolute top-2 right-2 bg-white/90 dark:bg-black/80 text-black dark:text-white text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-widest z-10 border border-neutral-200 dark:border-neutral-700">
-            {product.category === 'Anti Tarnish' ? 'Anti-Tarnish' : '925 Silver'}
-          </span>
-        )}
+        {/* Best Selling + Category badges — top-right */}
+        <div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-1">
+          {product.category !== 'Hot Deals' && product.subcategory !== 'Combos' && (
+            <span className="bg-white/90 dark:bg-black/80 text-black dark:text-white text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-widest border border-neutral-200 dark:border-neutral-700">
+              {product.category === 'Anti Tarnish' ? 'Anti-Tarnish' : '925 Silver'}
+            </span>
+          )}
+          {isBestSelling && (
+            <span className="bg-amber-400 text-black text-[9px] sm:text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-md border border-amber-500/60">
+              Best Selling
+            </span>
+          )}
+        </div>
       </Link>
 
       {/* ── Info Section ── */}

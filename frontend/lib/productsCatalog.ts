@@ -17,6 +17,7 @@ export interface CatalogProduct {
   razorpay_url_medium?: string;
   razorpay_url_large?: string;
   isSoldOut?: boolean;
+  isBestSelling?: boolean;
 }
 
 export const PRODUCTS_CATALOG: Record<string, CatalogProduct> = {
@@ -4356,6 +4357,311 @@ Inspired by the beauty of blooming flowers, these Ivory Petal Earrings bring eff
     razorpay_url: 'https://rzp.io/rzp/whiteandredpetalstudscombo',
   },
 
+  'aurelia-petal-charm-bracelet-and-crystal-square-radiance-studs': {
+    id: 'hot-combo-008',
+    name: 'Aurelia Petal Charm Bracelet & Crystal Square Radiance Studs',
+    slug: 'aurelia-petal-charm-bracelet-and-crystal-square-radiance-studs',
+    description: `*Aurelia Petal Charm Bracelet & Crystal Square Radiance Studs Combo*
+
+Pair floral charm with geometric sparkle in this curated anti-tarnish duo! Featuring the delicate gold-tone Aurelia Petal Charm Bracelet paired with the shimmering Crystal Square Radiance Studs, this combo transitions effortlessly from everyday chic to festive celebrations.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Bracelet & Stud Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Aurelia Petal Charm Bracelet
+• 1 Pair × Crystal Square Radiance Studs`,
+    price: 379.00,
+    compare_at_price: 949.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Bracelet & Studs Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/aurelia_petal_charm_bracelet/aurelia_petal_charm_bracelet_1.png',
+      '/images/modern_earrings/crystal_square_radiance_studs/crystal_square_radiance_studs_1.png',
+    ],
+    sizes: ['Free Size'],
+  },
+
+  'amoura-heartbeat-bracelet-and-heartbeat-crystal-loop-earrings': {
+    id: 'hot-combo-009',
+    name: 'Amoura Heartbeat Bracelet & Heartbeat Crystal Loop Earrings',
+    slug: 'amoura-heartbeat-bracelet-and-heartbeat-crystal-loop-earrings',
+    description: `*Amoura Heartbeat Bracelet & Heartbeat Crystal Loop Earrings Combo*
+
+A romantic duo made to steal hearts! Combines the dual-heart Amoura Heartbeat Bracelet with sparkling Heartbeat Crystal Loop Earrings for an effortlessly coordinated, timelessly feminine look.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Bracelet & Loop Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Amoura Heartbeat Bracelet
+• 1 Pair × Heartbeat Crystal Loop Earrings`,
+    price: 379.00,
+    compare_at_price: 949.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Heart Bracelet & Earrings Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/amoura_heartbeat_bracelet/amoura_heartbeat_bracelet_1.png',
+      '/images/modern_earrings/heartbeat_crystal_loop_earrings/heartbeat_crystal_loop_earrings_1.png',
+    ],
+    sizes: ['Free Size'],
+  },
+
+  'florielle-blossom-bracelet-and-golden-pearl-halo-earrings': {
+    id: 'hot-combo-010',
+    name: 'Florielle Blossom Bracelet & Golden Pearl Halo Earrings',
+    slug: 'florielle-blossom-bracelet-and-golden-pearl-halo-earrings',
+    description: `*Florielle Blossom Bracelet & Golden Pearl Halo Earrings Combo*
+
+Floral radiance meets pearl elegance! Pairs the multi-layered Florielle Blossom Bracelet with the lustrous Golden Pearl Halo Earrings for a refined ensemble perfect for brunches, parties, and gifting.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Statement Bracelet & Pearl Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Florielle Blossom Bracelet
+• 1 Pair × Golden Pearl Halo Earrings`,
+    price: 429.00,
+    compare_at_price: 1079.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Floral & Pearl Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/florielle_blossom_bracelet/florielle_blossom_bracelet_1.png',
+      '/images/modern_earrings/golden_pearl_halo_earrings/golden_pearl_halo_earrings_1.png',
+    ],
+    sizes: ['Free Size'],
+  },
+
+  'infinity-grace-bracelet-and-pearl-bow-sparkle-studs': {
+    id: 'hot-combo-011',
+    name: 'Infinity Grace Bracelet & Pearl Bow Sparkle Studs',
+    slug: 'infinity-grace-bracelet-and-pearl-bow-sparkle-studs',
+    description: `*Infinity Grace Bracelet & Pearl Bow Sparkle Studs Combo*
+
+Minimal grace with a playful pearl finish! Combines the sleek Infinity Grace Bracelet and the charming Pearl Bow Sparkle Studs for an everyday luxury combo at an unbeatable deal price.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Bracelet & Bow Studs Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Infinity Grace Bracelet
+• 1 Pair × Pearl Bow Sparkle Studs`,
+    price: 349.00,
+    compare_at_price: 879.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Infinity & Pearl Bow Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/infinity_grace_bracelet/infinity_grace_bracelet_1.png',
+      '/images/modern_earrings/pearl_bow_sparkle_studs/pearl_bow_sparkle_studs_1.png',
+    ],
+    sizes: ['Free Size'],
+  },
+
+  'mariposa-pearl-butterfly-bracelet-and-golden-butterfly-dreams-gold-plated-earrings': {
+    id: 'hot-combo-012',
+    name: 'Mariposa Pearl Butterfly Bracelet & Golden Butterfly Dreams Gold Plated Earrings',
+    slug: 'mariposa-pearl-butterfly-bracelet-and-golden-butterfly-dreams-gold-plated-earrings',
+    description: `*Mariposa Pearl Butterfly Bracelet & Golden Butterfly Dreams Gold Plated Earrings Combo*
+
+Our Best-Selling Butterfly Edit! Pairs the delicate Mariposa Pearl Butterfly Bracelet with the luminous Golden Butterfly Dreams Gold Plated Earrings for a cohesive fairy-core luxury aesthetic.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Butterfly Bracelet & Gold Plated Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Plated Polish
+
+*Combo Includes:*
+• 1 × Mariposa Pearl Butterfly Bracelet
+• 1 Pair × Golden Butterfly Dreams Gold Plated Earrings`,
+    price: 399.00,
+    compare_at_price: 999.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold-Plated Finish',
+    craft_type: 'Best-Selling Butterfly Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/mariposa_pearl_butterfly_bracelet/mariposa_pearl_butterfly_bracelet_1.png',
+      '/images/modern_earrings/golden_butterfly_dreams_gold_plated_earrings/golden_butterfly_dreams_gold_plated_earrings_1.png',
+    ],
+    sizes: ['Free Size'],
+    isBestSelling: true,
+  },
+
+  'aquila-wave-crystal-cuff-and-ivory-petal-bloom-earrings': {
+    id: 'hot-combo-013',
+    name: 'Aquila Wave Crystal Cuff & Ivory Petal Bloom Earrings',
+    slug: 'aquila-wave-crystal-cuff-and-ivory-petal-bloom-earrings',
+    description: `*Aquila Wave Crystal Cuff & Ivory Petal Bloom Earrings Combo*
+
+A Best-Selling statement pairing! Matches the sculptural sparkle of the Aquila Wave Crystal Cuff with the soft ivory grace of the Ivory Petal Bloom Earrings.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Crystal Cuff & Floral Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Aquila Wave Crystal Cuff
+• 1 Pair × Ivory Petal Bloom Earrings`,
+    price: 429.00,
+    compare_at_price: 1079.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Crystal Cuff & Floral Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/aquila_wave_crystal_cuff/aquila_wave_crystal_cuff_1.png',
+      '/images/modern_earrings/ivory_petal_bloom_earrings/ivory_petal_bloom_earrings_1.png',
+    ],
+    sizes: ['Free Size'],
+    isBestSelling: true,
+  },
+
+  'roselle-butterfly-charm-bracelet-and-ruby-maroon-petal-studs': {
+    id: 'hot-combo-014',
+    name: 'Roselle Butterfly Charm Bracelet & Ruby Maroon Petal Studs',
+    slug: 'roselle-butterfly-charm-bracelet-and-ruby-maroon-petal-studs',
+    description: `*Roselle Butterfly Charm Bracelet & Ruby Maroon Petal Studs Combo*
+
+Bold colour meets golden charm! Combines the exquisite Roselle Butterfly Charm Bracelet with the rich, vibrant Ruby Maroon Petal Studs for a striking everyday or party look.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Butterfly Charm Bracelet & Petal Studs Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Roselle Butterfly Charm Bracelet
+• 1 Pair × Ruby Maroon Petal Studs`,
+    price: 399.00,
+    compare_at_price: 999.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Butterfly & Petal Studs Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/roselle_butterfly_charm_bracelet/roselle_butterfly_charm_bracelet_1.png',
+      '/images/modern_earrings/ruby_maroon_petal_studs/ruby_maroon_petal_studs_1.png',
+    ],
+    sizes: ['Free Size'],
+  },
+
+  'everluxe-infinity-bracelet-and-crystal-butterfly-gleam-studs': {
+    id: 'hot-combo-015',
+    name: 'Everluxe Infinity Bracelet & Crystal Butterfly Gleam Studs',
+    slug: 'everluxe-infinity-bracelet-and-crystal-butterfly-gleam-studs',
+    description: `*Everluxe Infinity Bracelet & Crystal Butterfly Gleam Studs Combo*
+
+A Best-Selling radiant pairing! Features the sculptural Everluxe Infinity Bracelet paired with sparkling Crystal Butterfly Gleam Studs for effortless sophistication.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Infinity Bracelet & Crystal Studs Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Everluxe Infinity Bracelet
+• 1 Pair × Crystal Butterfly Gleam Studs`,
+    price: 429.00,
+    compare_at_price: 1079.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Infinity & Crystal Butterfly Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/everluxe_infinity_bracelet/everluxe_infinity_bracelet_1.png',
+      '/images/modern_earrings/crystal_butterfly_gleam_studs/crystal_butterfly_gleam_studs_1.png',
+    ],
+    sizes: ['Free Size'],
+    isBestSelling: true,
+  },
+
+  'elara-wave-crystal-bracelet-and-midnight-triple-heart-drops': {
+    id: 'hot-combo-016',
+    name: 'Elara Wave Crystal Bracelet & Midnight Triple Heart Drops',
+    slug: 'elara-wave-crystal-bracelet-and-midnight-triple-heart-drops',
+    description: `*Elara Wave Crystal Bracelet & Midnight Triple Heart Drops Combo*
+
+An iconic Best-Selling evening luxury duo! Pairs the fluid crystal sparkle of the Elara Wave Crystal Bracelet with the dramatic Midnight Triple Heart Drops.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Wave Crystal Bracelet & Drop Earrings Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Elara Wave Crystal Bracelet
+• 1 Pair × Midnight Triple Heart Drops`,
+    price: 479.00,
+    compare_at_price: 1199.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Evening Crystal & Heart Drops Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/elara_wave_crystal_bracelet/elara_wave_crystal_bracelet_1.png',
+      '/images/modern_earrings/midnight_triple_heart_drops/midnight_triple_heart_drops_1.png',
+    ],
+    sizes: ['Free Size'],
+    isBestSelling: true,
+  },
+
+  'ivory-wings-butterfly-bracelet-and-golden-pearl-loop-studs': {
+    id: 'hot-combo-017',
+    name: 'Ivory Wings Butterfly Bracelet & Golden Pearl Loop Studs',
+    slug: 'ivory-wings-butterfly-bracelet-and-golden-pearl-loop-studs',
+    description: `*Ivory Wings Butterfly Bracelet & Golden Pearl Loop Studs Combo*
+
+A Best-Selling ivory & pearl pairing! Features the enchanting Ivory Wings Butterfly Bracelet alongside timeless Golden Pearl Loop Studs for polished elegance every day.
+
+*Product Details:*
+• Brand: ARGHYA
+• Type: Butterfly Bracelet & Pearl Studs Combo
+• Feature: Anti-Tarnish Coating & Skin-Friendly Finish
+• Finish: Premium Gold-Tone Polish
+
+*Combo Includes:*
+• 1 × Ivory Wings Butterfly Bracelet
+• 1 Pair × Golden Pearl Loop Studs`,
+    price: 379.00,
+    compare_at_price: 949.00,
+    category: 'Hot Deals',
+    subcategory: 'Combos',
+    fabric: 'Anti-Tarnish Gold Finish',
+    craft_type: 'Butterfly & Pearl Studs Combo',
+    images: [
+      '/images/anti_tarnish_bracelets/ivory_wings_butterfly_bracelet/ivory_wings_butterfly_bracelet_1.png',
+      '/images/modern_earrings/golden_pearl_loop_studs/golden_pearl_loop_studs_1.png',
+    ],
+    sizes: ['Free Size'],
+    isBestSelling: true,
+  },
+
 
   // ── ANTI TARNISH -> KASHMIRI EARRINGS ──
   'royal-pearl-cascade-kashmiri-earrings': {
@@ -4924,6 +5230,16 @@ export const HOT_DEALS_PRODUCTS: CatalogProduct[] = [
   PRODUCTS_CATALOG['golden-pretty-combo'],
   PRODUCTS_CATALOG['golden-pearl-hoop-combo'],
   PRODUCTS_CATALOG['white-red-petal-studs-combo'],
+  PRODUCTS_CATALOG['aurelia-petal-charm-bracelet-and-crystal-square-radiance-studs'],
+  PRODUCTS_CATALOG['amoura-heartbeat-bracelet-and-heartbeat-crystal-loop-earrings'],
+  PRODUCTS_CATALOG['florielle-blossom-bracelet-and-golden-pearl-halo-earrings'],
+  PRODUCTS_CATALOG['infinity-grace-bracelet-and-pearl-bow-sparkle-studs'],
+  PRODUCTS_CATALOG['mariposa-pearl-butterfly-bracelet-and-golden-butterfly-dreams-gold-plated-earrings'],
+  PRODUCTS_CATALOG['aquila-wave-crystal-cuff-and-ivory-petal-bloom-earrings'],
+  PRODUCTS_CATALOG['roselle-butterfly-charm-bracelet-and-ruby-maroon-petal-studs'],
+  PRODUCTS_CATALOG['everluxe-infinity-bracelet-and-crystal-butterfly-gleam-studs'],
+  PRODUCTS_CATALOG['elara-wave-crystal-bracelet-and-midnight-triple-heart-drops'],
+  PRODUCTS_CATALOG['ivory-wings-butterfly-bracelet-and-golden-pearl-loop-studs'],
 ];
 
 export const KASHMIRI_EARRINGS_PRODUCTS: CatalogProduct[] = [

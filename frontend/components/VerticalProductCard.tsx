@@ -37,12 +37,14 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
   const [mounted, setMounted] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(true);
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [isCODModalOpen, setIsCODModalOpen] = useState(false);
   const [isPODModalOpen, setIsPODModalOpen] = useState(false);
   const [isReviewsModalOpen, setIsReviewsModalOpen] = useState(false);
   const [isAddedSuccess, setIsAddedSuccess] = useState(false);
   const [showSoldAlert, setShowSoldAlert] = useState(false);
   const isSoldOut = Boolean(product.isSoldOut);
+  const isBestSelling = Boolean(product.isBestSelling);
 
   useEffect(() => {
     setMounted(true);
@@ -64,7 +66,8 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
 
   const currentOption = product.colorOptions?.[selectedColorIdx];
   const activeName = currentOption?.name || product.name;
-  const rawImage = currentOption?.images?.[0] || product.images?.[0];
+  const activeImages = currentOption?.images?.length ? currentOption.images : product.images;
+  const rawImage = activeImages?.[selectedImageIdx] || activeImages?.[0];
   const hasImage = Boolean(rawImage && rawImage.trim().length > 0);
   const activeImage = rawImage || '';
 
@@ -181,6 +184,11 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
                         HOT COMBO
                       </span>
                     )}
+                    {isBestSelling && (
+                      <span className="bg-amber-400 text-black text-[10px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full tracking-widest uppercase shadow-md border border-amber-500/60">
+                        Best Selling
+                      </span>
+                    )}
                   </div>
 
                   {/* Sold out category label — red banner */}
@@ -192,6 +200,32 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
                 </Link>
               </CardShiningBorder>
             </BulgeWidget>
+
+            {/* Thumbnail Strip for multi-image combos */}
+            {activeImages && activeImages.length > 1 && (
+              <div className="grid grid-cols-4 gap-3 mt-3">
+                {activeImages.map((img, thumbIdx) => (
+                  <button
+                    key={thumbIdx}
+                    type="button"
+                    onClick={() => setSelectedImageIdx(thumbIdx)}
+                    className={`relative h-20 sm:h-24 w-full rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                      selectedImageIdx === thumbIdx
+                        ? 'border-black dark:border-white opacity-100 shadow-md'
+                        : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`${activeName} view ${thumbIdx + 1}`}
+                      fill
+                      className="object-cover"
+                      sizes="120px"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* ── Right Column: Individual Product Info & Order Panel ── */}

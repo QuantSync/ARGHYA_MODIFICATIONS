@@ -324,6 +324,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                       BUY 2 @ ₹{product.combo_price.toLocaleString('en-IN')}
                     </span>
                   )}
+                  {product.isBestSelling && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-black border border-amber-500/60 shadow-xs">
+                      Best Selling
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-neutral-400 dark:text-neutral-500">
                   Inclusive of all taxes. Free Shipping Pan INDIA

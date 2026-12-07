@@ -137,8 +137,8 @@ export const MaxDiscountProductsSection: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Top-Left Category Pill */}
-                  <div className="absolute top-2.5 left-2.5 z-10">
+                  {/* Top-Left Category Pill & Best Selling */}
+                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-wrap gap-1.5">
                     <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-wider uppercase bg-black/60 backdrop-blur-xs text-white">
                       {product.category === '925 Pure Silver'
                         ? '925 Silver'
@@ -146,6 +146,11 @@ export const MaxDiscountProductsSection: React.FC = () => {
                         ? 'Anti-Tarnish'
                         : 'Hot Deal'}
                     </span>
+                    {product.isBestSelling && (
+                      <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold tracking-wider uppercase bg-amber-400 text-black shadow-sm">
+                        Best Selling
+                      </span>
+                    )}
                   </div>
 
                   {/* Sold out category label — red banner */}
