@@ -8,7 +8,7 @@
  * Accessibility: role="tablist", keyboard arrow-key navigation, visible focus ring.
  */
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LucideIcon, LayoutGrid, Rows3 } from 'lucide-react';
 
 export type ViewMode = 'horizontal' | 'vertical';
@@ -24,25 +24,53 @@ const OPTIONS: { mode: ViewMode; label: string; icon: LucideIcon }[] = [
 ];
 
 export const ViewToggle: React.FC<ViewToggleProps> = ({ viewMode, onChange }) => {
-  const activeIdx = viewMode === 'horizontal' ? 0 : 1;
+  const [showComingSoon, setShowComingSoon] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Vertical view is temporarily disabled; keep active thumb locked to Horizontal View.
+  const effectiveMode: ViewMode = viewMode === 'vertical' ? 'horizontal' : viewMode;
+  const activeIdx = effectiveMode === 'horizontal' ? 0 : 1;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const triggerComingSoon = () => {
+    setShowComingSoon(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setShowComingSoon(false);
+    }, 3500);
+  };
+
+  const handleSelect = (mode: ViewMode) => {
+    if (mode === 'vertical') {
+      triggerComingSoon();
+      return;
+    }
+    setShowComingSoon(false);
+    onChange(mode);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent, mode: ViewMode) => {
     if (e.key === 'ArrowRight' && mode === 'horizontal') {
       e.preventDefault();
-      onChange('vertical');
+      triggerComingSoon();
     }
     if (e.key === 'ArrowLeft' && mode === 'vertical') {
       e.preventDefault();
-      onChange('horizontal');
+      handleSelect('horizontal');
     }
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onChange(mode);
+      handleSelect(mode);
     }
   };
 
   return (
-    <div className="flex justify-center my-6">
+    <div className="relative flex justify-center my-6">
       {/* Outer container — rectangular in shape with rounded corners */}
       <div
         role="tablist"
@@ -68,21 +96,31 @@ export const ViewToggle: React.FC<ViewToggleProps> = ({ viewMode, onChange }) =>
         />
 
         {OPTIONS.map(({ mode, label, icon: Icon }) => {
-          const isActive = viewMode === mode;
+          const isVerticalDisabled = mode === 'vertical';
+          const isActive = !isVerticalDisabled && effectiveMode === mode;
           return (
             <button
               key={mode}
+              type="button"
               role="tab"
               aria-selected={isActive}
+              aria-disabled={isVerticalDisabled || undefined}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => onChange(mode)}
+              onClick={() => handleSelect(mode)}
               onKeyDown={(e) => handleKeyDown(e, mode)}
+              title={isVerticalDisabled ? 'Vertical View — Coming Soon' : label}
               className={`
                 relative z-10 flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl
                 text-[11px] sm:text-xs font-bold uppercase tracking-wider
-                transition-colors duration-200 cursor-pointer
+                transition-all duration-200
                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
-                ${isActive ? 'text-black font-extrabold' : 'text-neutral-400 hover:text-white font-medium'}
+                ${
+                  isVerticalDisabled
+                    ? 'text-neutral-400 opacity-60 blur-[1.5px] cursor-not-allowed font-medium'
+                    : isActive
+                    ? 'text-black font-extrabold cursor-pointer'
+                    : 'text-neutral-400 hover:text-white font-medium cursor-pointer'
+                }
               `}
             >
               <Icon size={14} className={isActive ? 'text-black' : 'text-neutral-400'} />
@@ -92,6 +130,16 @@ export const ViewToggle: React.FC<ViewToggleProps> = ({ viewMode, onChange }) =>
           );
         })}
       </div>
+
+      {showComingSoon && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-black text-white dark:bg-white dark:text-black border border-neutral-700/60 dark:border-neutral-300 shadow-lg text-[11px] sm:text-xs font-bold uppercase tracking-widest whitespace-nowrap"
+        >
+          Vertical View — Coming Soon
+        </div>
+      )}
     </div>
   );
 };

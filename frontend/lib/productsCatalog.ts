@@ -45,8 +45,8 @@ Style: Elegant & Contemporary
 Occasion: Daily Wear, Party Wear & Gifting
 
 *Care Instructions:* Avoid direct contact with perfumes, chemicals and excessive moisture. Store in an airtight jewellery pouch or box to maintain its shine.`,
-    price: 1999.00,
-    compare_at_price: 3999.00,
+    price: 3999.00,
+    compare_at_price: 4999.00,
     category: '925 Pure Silver',
     subcategory: 'Bracelets',
     fabric: '925 Sterling Silver',
