@@ -273,20 +273,24 @@ export const HomeCategoryBannerGrid: React.FC = () => {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 5: QUALITY ASSURANCE STRIP (Image 1)
+          SECTION 5: HOT DEALS COMBOS BANNER (Christmas Combo Offer)
           ═══════════════════════════════════════════════════════ */}
       <div className="pt-2 sm:pt-4">
         <Link
-          href="/policy"
-          className="group block relative w-full aspect-[1024/188] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#3b0d14] bg-[#290a0e] cursor-pointer"
-          title="ARGHYA Quality Assurance & Certified Policies"
+          href="/products?category=HotDeals"
+          className="group block relative w-full aspect-[3072/1149] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#4c070a] bg-[#4c070a] cursor-pointer"
+          title="UPTO 60% OFF ON COMBOS — Hot Deals"
         >
-          <Image
-            src="/images/home/quality_assurance_banner.png"
-            alt="925 Silver Purity Certificate, Free Shipping Across India, High Quality Material, 7 Days Exchange & Return"
-            fill
-            sizes="(max-width: 1024px) 100vw, 1200px"
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.008]"
+          <img
+            src="/images/banners/banner_hot_deals_combos_3x.png"
+            srcSet="/images/banners/banner_hot_deals_combos.png 1024w, /images/banners/banner_hot_deals_combos_2x.png 2048w, /images/banners/banner_hot_deals_combos_3x.png 3072w"
+            sizes="(max-width: 1024px) 100vw, 1152px"
+            alt="UPTO 60% OFF ON COMBOS - Hot Deals"
+            width={3072}
+            height={1149}
+            decoding="async"
+            className="block w-full h-full object-contain select-none transition-transform duration-500 ease-out group-hover:scale-[1.008]"
+            draggable={false}
           />
           <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/30 transition-colors pointer-events-none" />
         </Link>
