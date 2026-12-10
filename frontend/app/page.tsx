@@ -10,7 +10,7 @@ import { PaymentRedirectCard } from '../components/PaymentRedirectCard';
 import { BuyNowChoiceModal } from '../components/modals/BuyNowChoiceModal';
 import { CODChoiceModal } from '../components/modals/CODChoiceModal';
 import { PayOnDeliveryModal } from '../components/modals/PayOnDeliveryModal';
-import { BannerSlideshow, BannerSlide } from '../components/BannerSlideshow';
+import { BannerSlideshow, BannerSlide, HOT_DEALS_COMBO_BANNER_SLIDE } from '../components/BannerSlideshow';
 import { HomeCategoryBannerGrid } from '../components/home/HomeCategoryBannerGrid';
 import { Product } from '../lib/api';
 import { ScrollReveal } from '../components/animations/ScrollReveal';
@@ -90,6 +90,7 @@ const HOME_BANNER_SLIDES: BannerSlide[] = [
     href: '/products?category=Silver',
     title: 'Explore 925 Pure Silver',
   },
+  HOT_DEALS_COMBO_BANNER_SLIDE,
   {
     src: '/images/banners/banner_buy1get1_free_3x.png',
     srcSet: '/images/banners/banner_buy1get1_free.png 1024w, /images/banners/banner_buy1get1_free_2x.png 2048w, /images/banners/banner_buy1get1_free_3x.png 3072w',

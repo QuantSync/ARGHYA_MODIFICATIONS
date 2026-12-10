@@ -12,7 +12,19 @@ export interface BannerSlide {
   href?: string;
   onClickScrollId?: string;
   title?: string;
+  objectPosition?: string;
 }
+
+export const HOT_DEALS_COMBO_BANNER_SLIDE: BannerSlide = {
+  src: '/images/banners/banner_hot_deals_combos_3x.png',
+  srcSet:
+    '/images/banners/banner_hot_deals_combos.png 1024w, /images/banners/banner_hot_deals_combos_2x.png 2048w, /images/banners/banner_hot_deals_combos_3x.png 3072w',
+  alt: 'UPTO 60% OFF ON COMBOS - Hot Deals',
+  bgColor: '#4c070a',
+  href: '/products?category=HotDeals',
+  title: 'UPTO 60% OFF ON COMBOS — Hot Deals',
+  objectPosition: 'object-[center_65%]',
+};
 
 interface BannerSlideshowProps {
   slides: BannerSlide[];
@@ -35,6 +47,10 @@ export const BannerSlideshow: React.FC<BannerSlideshowProps> = ({
   const touchEndX = useRef<number | null>(null);
 
   const totalSlides = slides.length;
+
+  useEffect(() => {
+    setCurrentIndex((prev) => (prev >= totalSlides ? 0 : prev));
+  }, [totalSlides]);
 
   const goToNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
@@ -131,7 +147,7 @@ export const BannerSlideshow: React.FC<BannerSlideshowProps> = ({
                 height={1023}
                 decoding="async"
                 fetchPriority={idx === 0 && priorityFirst ? 'high' : 'auto'}
-                className="block w-full h-full object-cover object-center select-none pointer-events-none"
+                className={`block w-full h-full object-cover ${slide.objectPosition || 'object-center'} select-none pointer-events-none`}
                 draggable={false}
               />
             </div>

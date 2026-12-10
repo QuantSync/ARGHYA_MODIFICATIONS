@@ -11,7 +11,7 @@ import { BuyNowChoiceModal }     from '../../components/modals/BuyNowChoiceModal
 import { CODChoiceModal }        from '../../components/modals/CODChoiceModal';
 import { PayOnDeliveryModal }    from '../../components/modals/PayOnDeliveryModal';
 import { AntiTarnishBannerGrid }  from '../../components/AntiTarnishBannerGrid';
-import { BannerSlideshow, BannerSlide } from '../../components/BannerSlideshow';
+import { BannerSlideshow, BannerSlide, HOT_DEALS_COMBO_BANNER_SLIDE } from '../../components/BannerSlideshow';
 import { Product }               from '../../lib/api';
 import {
   PRODUCTS_CATALOG,
@@ -42,6 +42,7 @@ const ANTI_TARNISH_BANNER_SLIDES: BannerSlide[] = [
     onClickScrollId: 'anti-tarnish-catalog-view',
     title: 'Click to explore Anti-Tarnish Collection',
   },
+  HOT_DEALS_COMBO_BANNER_SLIDE,
   {
     src: '/images/banners/banner_buy1get1_free_3x.png',
     srcSet: '/images/banners/banner_buy1get1_free.png 1024w, /images/banners/banner_buy1get1_free_2x.png 2048w, /images/banners/banner_buy1get1_free_3x.png 3072w',
@@ -77,6 +78,7 @@ const SILVER_BANNER_SLIDES: BannerSlide[] = [
     onClickScrollId: 'anti-tarnish-catalog-view',
     title: 'Click to explore 925 Pure Silver Collection',
   },
+  HOT_DEALS_COMBO_BANNER_SLIDE,
 ];
 
 function ProductsPageContent() {
@@ -275,6 +277,7 @@ function ProductsPageContent() {
       ) : selectedCategory === 'Anti Tarnish' ? (
         <div className="w-full border-b border-[#470813]">
           <BannerSlideshow
+            key="anti-tarnish-banners"
             slides={ANTI_TARNISH_BANNER_SLIDES}
             intervalMs={3500}
             priorityFirst={true}
@@ -283,6 +286,7 @@ function ProductsPageContent() {
       ) : (
         <div className="w-full border-b border-neutral-900">
           <BannerSlideshow
+            key="silver-banners"
             slides={SILVER_BANNER_SLIDES}
             intervalMs={3500}
             priorityFirst={true}
