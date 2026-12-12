@@ -12,6 +12,7 @@ import { CODChoiceModal } from '../components/modals/CODChoiceModal';
 import { PayOnDeliveryModal } from '../components/modals/PayOnDeliveryModal';
 import { BannerSlideshow, BannerSlide, HOT_DEALS_COMBO_BANNER_SLIDE } from '../components/BannerSlideshow';
 import { HomeCategoryBannerGrid } from '../components/home/HomeCategoryBannerGrid';
+import { ComboSwipeBanner } from '../components/home/ComboSwipeBanner';
 import { Product } from '../lib/api';
 import { ScrollReveal } from '../components/animations/ScrollReveal';
 import { ArghyaLargeText } from '../components/animations/ArghyaLargeText';
@@ -184,7 +185,14 @@ export default function HomePage() {
         </p>
       </div>
 
-      <div className="space-y-16 sm:space-y-20">
+      <div className="space-y-12 sm:space-y-16">
+        {/* ── 2.5. Swiping Combo Ad Banners (Between Top Banner & Anti-Tarnish) ── */}
+        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+          <ScrollReveal direction="up" delay={0.04}>
+            <ComboSwipeBanner intervalMs={3500} />
+          </ScrollReveal>
+        </section>
+
         {/* ── 3. Category Banner Grid (Anti-Tarnish, 925 Silver, Buy 2 @ 499, Hot Deals, Quality) ── */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up" delay={0.05}>
