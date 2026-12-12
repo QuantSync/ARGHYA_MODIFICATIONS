@@ -156,7 +156,7 @@ export const MaxDiscountProductsSection: React.FC = () => {
                   {/* Sold out category label — red banner */}
                   {product.isSoldOut && (
                     <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-1.5 text-center leading-tight shadow-md">
-                      All products of this category have been sold
+                      {product.soldOutLabel || 'All products of this category have been sold'}
                     </div>
                   )}
                 </Link>

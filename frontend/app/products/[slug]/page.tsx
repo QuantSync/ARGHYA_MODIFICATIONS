@@ -251,7 +251,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             )}
             {isSoldOut && (
               <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2.5 text-center shadow-lg">
-                All products of this category have been sold
+                {product.soldOutLabel || 'All products of this category have been sold'}
               </div>
             )}
           </div>
@@ -516,7 +516,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           {/* 7. Add To Cart | Buy Now */}
           {isSoldOut && (
             <div className="w-full px-4 py-2.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide text-center shadow-sm">
-              All products of this category have been sold
+              {product.soldOutLabel || 'All products of this category have been sold'}
             </div>
           )}
           <div className="flex gap-3">

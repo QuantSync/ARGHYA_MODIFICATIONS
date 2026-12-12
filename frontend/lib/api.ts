@@ -39,6 +39,7 @@ export interface Product {
   colorOptions?: ColorOption[];
   razorpay_url?: string;
   isSoldOut?: boolean;
+  soldOutLabel?: string;
   isBestSelling?: boolean;
 }
 

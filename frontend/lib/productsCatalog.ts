@@ -17,6 +17,7 @@ export interface CatalogProduct {
   razorpay_url_medium?: string;
   razorpay_url_large?: string;
   isSoldOut?: boolean;
+  soldOutLabel?: string;
   isBestSelling?: boolean;
 }
 
@@ -3697,7 +3698,9 @@ A delicate and artistic floral charm necklace combining bohemian free-spirited b
     craft_type: 'Modern Pendant Necklace',
     images: [],
     sizes: ['Free Size'],
-    razorpay_url: 'https://rzp.io/rzp/duotonearmourset'
+    razorpay_url: 'https://rzp.io/rzp/duotonearmourset',
+    isSoldOut: true,
+    soldOutLabel: 'All the Quantities Of This Product Have Been Sold',
   },
 
   'the-blossoming-heart-ensemble': {

@@ -194,7 +194,7 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
                   {/* Sold out category label — red banner */}
                   {isSoldOut && (
                     <div className="absolute bottom-0 inset-x-0 z-20 bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2 text-center shadow-lg">
-                      All products of this category have been sold
+                      {product.soldOutLabel || 'All products of this category have been sold'}
                     </div>
                   )}
                 </Link>
@@ -344,7 +344,7 @@ export const VerticalProductCard: React.FC<VerticalProductCardProps> = ({
             <div className="flex flex-col gap-3 pt-2">
               {isSoldOut && (
                 <div className="w-full px-4 py-2.5 rounded-lg bg-red-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide text-center shadow-sm">
-                  All products of this category have been sold
+                  {product.soldOutLabel || 'All products of this category have been sold'}
                 </div>
               )}
 
