@@ -205,34 +205,6 @@ export default function HomePage() {
             All types of Anti-Tarnish products listed first
             ═════════════════════════════════════════════════════════════════════════ */}
         <div id="anti-tarnish-catalogue" className="space-y-14 sm:space-y-16">
-          {/* Anti-Tarnish Super-Section Header */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <ScrollReveal direction="up" delay={0.05}>
-              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#200508] via-[#3d0a12] to-[#1a0406] text-white border border-[#52101b] shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                  <span className="text-xs uppercase tracking-[0.3em] font-mono font-bold text-rose-300">
-                    Waterproof • Daily Wear • Non-Fade
-                  </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-1">
-                    Anti-Tarnish Collection
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-300 mt-1 max-w-xl">
-                    Explore all categories of waterproof, skin-friendly anti-tarnish jewellery crafted to never lose its radiance.
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <ViewToggle viewMode={viewMode} onChange={setViewMode} />
-                  <Link
-                    href="/products?category=AntiTarnish"
-                    className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-bold uppercase tracking-wider hover:bg-neutral-200 transition-colors shadow-sm"
-                  >
-                    View All →
-                  </Link>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-
           {/* 1. Anti-Tarnish Bracelets Collection */}
           <section id="anti-tarnish-bracelets-collection" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <ScrollReveal direction="up" delay={0.05}>
