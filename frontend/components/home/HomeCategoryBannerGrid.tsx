@@ -152,75 +152,7 @@ export const HomeCategoryBannerGrid: React.FC = () => {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 2: 925 PURE SILVER (3 Cards from Image 1, 2, 3, 4)
-          ═══════════════════════════════════════════════════════ */}
-      <div className="space-y-3.5 sm:space-y-5">
-        {/* Native Section Heading */}
-        <div className="text-center">
-          <Link
-            href="/products?category=Silver"
-            className="inline-flex items-center justify-center gap-3 group"
-          >
-            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
-            <h2 className="font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.3em] uppercase text-neutral-800 dark:text-neutral-200 group-hover:text-black dark:group-hover:text-white transition-colors">
-              925 Pure Silver
-            </h2>
-            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
-          </Link>
-        </div>
-
-        {/* 3-Column Grid for Bracelets, Necklace, Anklets with aspect-[3/4] */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
-          {PURE_SILVER_CARDS.map((card) => {
-            return (
-              <Link
-                key={card.id}
-                href={card.href}
-                className="group relative block w-full aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
-              >
-                {/* Background Image (High-Res Image 2, 3, 4) */}
-                <Image
-                  src={card.imageSrc}
-                  alt={card.alt}
-                  fill
-                  sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 400px"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
-
-                {/* Subtle Hover Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
-
-                {/* Hover Border Ring */}
-                <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/50 transition-colors duration-300 pointer-events-none" />
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 3: BUY 2 AT ₹ 499 + FREE SURPRISE GIFTS
-          ═══════════════════════════════════════════════════════ */}
-      <div className="pt-2 sm:pt-4">
-        <Link
-          href="/products?category=HotDeals"
-          className="group block relative w-full aspect-[1024/199] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#470813] bg-[#380e0f] cursor-pointer"
-          title="Buy 2 at ₹499 + Free Surprise Gifts"
-        >
-          <Image
-            src="/images/home/buy2_at_499_banner.png"
-            alt="Buy 2 at ₹499 + Free Surprise Gifts"
-            fill
-            sizes="(max-width: 1024px) 100vw, 1200px"
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.012]"
-            priority
-          />
-          <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border-2 border-transparent group-hover:border-white/40 transition-colors pointer-events-none" />
-        </Link>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 4: HOT DEALS - UPTO 70% OFF (Image 2 & Image 3)
+          SECTION 2: HOT DEALS - UPTO 70% OFF (Image 2 & Image 3)
           ═══════════════════════════════════════════════════════ */}
       <div className="space-y-3.5 sm:space-y-5 pt-2 sm:pt-4">
         <div className="text-center">
@@ -270,6 +202,74 @@ export const HomeCategoryBannerGrid: React.FC = () => {
             <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-black/30 dark:group-hover:border-white/40 transition-colors pointer-events-none" />
           </Link>
         </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 3: 925 PURE SILVER (3 Cards from Image 1, 2, 3, 4)
+          ═══════════════════════════════════════════════════════ */}
+      <div className="space-y-3.5 sm:space-y-5">
+        {/* Native Section Heading */}
+        <div className="text-center">
+          <Link
+            href="/products?category=Silver"
+            className="inline-flex items-center justify-center gap-3 group"
+          >
+            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
+            <h2 className="font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.3em] uppercase text-neutral-800 dark:text-neutral-200 group-hover:text-black dark:group-hover:text-white transition-colors">
+              925 Pure Silver
+            </h2>
+            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
+          </Link>
+        </div>
+
+        {/* 3-Column Grid for Bracelets, Necklace, Anklets with aspect-[3/4] */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
+          {PURE_SILVER_CARDS.map((card) => {
+            return (
+              <Link
+                key={card.id}
+                href={card.href}
+                className="group relative block w-full aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
+              >
+                {/* Background Image (High-Res Image 2, 3, 4) */}
+                <Image
+                  src={card.imageSrc}
+                  alt={card.alt}
+                  fill
+                  sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 400px"
+                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+
+                {/* Subtle Hover Overlay */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+
+                {/* Hover Border Ring */}
+                <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/50 transition-colors duration-300 pointer-events-none" />
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION 4: BUY 2 AT ₹ 499 + FREE SURPRISE GIFTS
+          ═══════════════════════════════════════════════════════ */}
+      <div className="pt-2 sm:pt-4">
+        <Link
+          href="/products?category=HotDeals"
+          className="group block relative w-full aspect-[1024/199] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#470813] bg-[#380e0f] cursor-pointer"
+          title="Buy 2 at ₹499 + Free Surprise Gifts"
+        >
+          <Image
+            src="/images/home/buy2_at_499_banner.png"
+            alt="Buy 2 at ₹499 + Free Surprise Gifts"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.012]"
+            priority
+          />
+          <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border-2 border-transparent group-hover:border-white/40 transition-colors pointer-events-none" />
+        </Link>
       </div>
 
       {/* ═══════════════════════════════════════════════════════
