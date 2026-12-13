@@ -186,8 +186,8 @@ export default function HomePage() {
       </div>
 
       <div className="space-y-12 sm:space-y-16">
-        {/* ── 2.5. Swiping Combo Ad Banners (Between Top Banner & Anti-Tarnish) ── */}
-        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+        {/* ── 2.5. Swiping Combo Ad Banners (Mobile centered swipe carousel / Laptop full-width 4-card strip) ── */}
+        <section className="relative z-10 w-full px-0 md:px-4 lg:px-6 pt-6 sm:pt-8">
           <ScrollReveal direction="up" delay={0.04}>
             <ComboSwipeBanner intervalMs={3500} />
           </ScrollReveal>

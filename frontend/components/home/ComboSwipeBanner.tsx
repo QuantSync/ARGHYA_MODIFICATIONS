@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -38,6 +39,15 @@ const COMBO_SWIPE_SLIDES: SwipeAdSlide[] = [
   },
 ];
 
+// Three copies allow seamless infinite sliding in both directions while keeping
+// the active card centered on mobile with previous/next card edges peeking.
+const MOBILE_CIRCULAR_SLIDES: SwipeAdSlide[] = [
+  ...COMBO_SWIPE_SLIDES,
+  ...COMBO_SWIPE_SLIDES,
+  ...COMBO_SWIPE_SLIDES,
+];
+const BASE_OFFSET = COMBO_SWIPE_SLIDES.length; // 4
+
 interface ComboSwipeBannerProps {
   intervalMs?: number;
 }
@@ -45,22 +55,43 @@ interface ComboSwipeBannerProps {
 export const ComboSwipeBanner: React.FC<ComboSwipeBannerProps> = ({
   intervalMs = 3500,
 }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [trackIndex, setTrackIndex] = useState(BASE_OFFSET);
+  const [isResetting, setIsResetting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const pointerStartXRef = useRef<number | null>(null);
   const didDragRef = useRef(false);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
   const totalSlides = COMBO_SWIPE_SLIDES.length;
+  const activeDotIndex = ((trackIndex % totalSlides) + totalSlides) % totalSlides;
+
+  const normalizeTrackIfNeeded = useCallback((idx: number) => {
+    if (idx >= BASE_OFFSET && idx < BASE_OFFSET * 2) return;
+    const normalized = BASE_OFFSET + (((idx % totalSlides) + totalSlides) % totalSlides);
+    setIsResetting(true);
+    setTrackIndex(normalized);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setIsResetting(false);
+      });
+    });
+  }, [totalSlides]);
 
   const goToNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % totalSlides);
+    setTrackIndex((prev) => {
+      if (prev >= BASE_OFFSET * 2 + totalSlides - 1) return BASE_OFFSET;
+      return prev + 1;
+    });
   }, [totalSlides]);
 
   const goToPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+    setTrackIndex((prev) => {
+      if (prev <= 0) return BASE_OFFSET + totalSlides - 1;
+      return prev - 1;
+    });
   }, [totalSlides]);
 
   useEffect(() => {
@@ -69,8 +100,19 @@ export const ComboSwipeBanner: React.FC<ComboSwipeBannerProps> = ({
     return () => clearInterval(timer);
   }, [totalSlides, isPaused, isDragging, intervalMs, goToNext]);
 
+  // Fallback normalization if transitionEnd does not fire (e.g. background tab)
+  useEffect(() => {
+    if (trackIndex >= BASE_OFFSET && trackIndex < BASE_OFFSET * 2) return;
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = setTimeout(() => {
+      normalizeTrackIfNeeded(trackIndex);
+    }, 560);
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, [trackIndex, normalizeTrackIfNeeded]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Only respond to primary mouse button or touch/pen
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     pointerStartXRef.current = e.clientX;
     didDragRef.current = false;
@@ -89,7 +131,7 @@ export const ComboSwipeBanner: React.FC<ComboSwipeBannerProps> = ({
 
   const finishDrag = () => {
     if (!isDragging) return;
-    const swipeThreshold = 45;
+    const swipeThreshold = 40;
     if (dragOffsetPx <= -swipeThreshold) {
       goToNext();
     } else if (dragOffsetPx >= swipeThreshold) {
@@ -100,104 +142,150 @@ export const ComboSwipeBanner: React.FC<ComboSwipeBannerProps> = ({
     setDragOffsetPx(0);
   };
 
-  const handleSlideClick = (href: string) => {
+  const handleMobileSlideClick = (idxInTrack: number, href: string) => {
     if (didDragRef.current) {
       didDragRef.current = false;
+      return;
+    }
+    // Tapping a peeking side card slides it smoothly to center; tapping centered card opens link
+    if (idxInTrack !== trackIndex) {
+      setTrackIndex(idxInTrack);
       return;
     }
     router.push(href);
   };
 
   return (
-    <div
-      className="w-full max-w-xl sm:max-w-2xl mx-auto select-none"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => {
-        setIsPaused(false);
-        finishDrag();
-      }}
-    >
-      <div className="relative group">
-        {/* Swiping / Sliding Viewport */}
+    <div className="w-full select-none">
+      {/* ═══════════════════════════════════════════════════════════════════════
+          1. MOBILE VIEW (< md): Centered active card + peeking prev/next edges
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <div
+        className="md:hidden w-full"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => {
+          setIsPaused(false);
+          finishDrag();
+        }}
+      >
         <div
-          className="relative w-full aspect-[2366/1732] rounded-xl sm:rounded-2xl overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing drop-shadow-xl"
+          className="relative w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing py-1"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
         >
+          {/* Card slot width = 78%; left offset = (100% - 78%)/2 = 11% keeps active card centered
+              while 11% of the previous card and 11% of the next card remain visible on both edges */}
           <div
-            className={`flex w-full h-full ${
-              isDragging
+            onTransitionEnd={() => normalizeTrackIfNeeded(trackIndex)}
+            className={`flex w-full items-center ${
+              isDragging || isResetting
                 ? 'transition-none'
                 : 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
             }`}
             style={{
-              transform: `translateX(calc(-${currentIndex * 100}% + ${dragOffsetPx}px))`,
+              transform: `translateX(calc(11% - ${trackIndex * 78}% + ${dragOffsetPx}px))`,
             }}
           >
-            {COMBO_SWIPE_SLIDES.map((slide, idx) => (
-              <div
-                key={slide.src}
-                onClick={() => handleSlideClick(slide.href)}
-                className="w-full h-full shrink-0 relative cursor-pointer"
-                title={slide.title}
-              >
-                <img
-                  src={slide.src}
-                  alt={slide.alt}
-                  width={2366}
-                  height={1732}
-                  decoding="async"
-                  fetchPriority={idx === 0 ? 'high' : 'auto'}
-                  className="block w-full h-full object-contain select-none pointer-events-none"
-                  draggable={false}
-                />
-              </div>
-            ))}
+            {MOBILE_CIRCULAR_SLIDES.map((slide, idx) => {
+              const isCentered = idx === trackIndex;
+              return (
+                <div
+                  key={`${slide.src}-m-${idx}`}
+                  onClick={() => handleMobileSlideClick(idx, slide.href)}
+                  className="w-[78%] shrink-0 px-1.5 cursor-pointer"
+                  title={slide.title}
+                >
+                  <div
+                    className={`relative w-full aspect-[2366/1732] rounded-xl overflow-hidden transition-all duration-500 ${
+                      isCentered
+                        ? 'scale-100 opacity-100 drop-shadow-xl'
+                        : 'scale-[0.93] opacity-75'
+                    }`}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      width={2366}
+                      height={1732}
+                      decoding="async"
+                      fetchPriority={idx === BASE_OFFSET ? 'high' : 'auto'}
+                      className="block w-full h-full object-contain select-none pointer-events-none"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+              );
+            })}
           </div>
+
+          {/* Mobile Quick Arrow Controls */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToPrev();
+            }}
+            aria-label="Previous combo banner"
+            className="absolute left-1.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/55 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToNext();
+            }}
+            aria-label="Next combo banner"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/55 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
 
-        {/* Left / Right Slide Controls */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            goToPrev();
-          }}
-          aria-label="Previous combo banner"
-          className="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/55 sm:bg-neutral-900/90 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
-        >
-          <ChevronLeft size={20} />
-        </button>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            goToNext();
-          }}
-          aria-label="Next combo banner"
-          className="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/55 sm:bg-neutral-900/90 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
-        >
-          <ChevronRight size={20} />
-        </button>
+        {/* Mobile Dot Indicators */}
+        <div className="flex items-center justify-center gap-2 mt-3">
+          {COMBO_SWIPE_SLIDES.map((slide, idx) => (
+            <button
+              key={`combo-dot-${slide.src}`}
+              type="button"
+              onClick={() => setTrackIndex(BASE_OFFSET + idx)}
+              aria-label={`Show combo banner ${idx + 1}`}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
+                activeDotIndex === idx
+                  ? 'w-7 h-2 bg-neutral-900 dark:bg-white'
+                  : 'w-2 h-2 bg-neutral-300 dark:bg-neutral-700 hover:bg-neutral-500'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Dot Indicators */}
-      <div className="flex items-center justify-center gap-2 mt-4">
+      {/* ═══════════════════════════════════════════════════════════════════════
+          2. LAPTOP / DESKTOP VIEW (>= md): All 4 cards visible left-end to right-end
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <div className="hidden md:grid md:grid-cols-4 gap-3 lg:gap-4 w-full">
         {COMBO_SWIPE_SLIDES.map((slide, idx) => (
-          <button
-            key={`combo-dot-${slide.src}`}
-            type="button"
-            onClick={() => setCurrentIndex(idx)}
-            aria-label={`Show combo banner ${idx + 1}`}
-            className={`transition-all duration-300 rounded-full cursor-pointer ${
-              currentIndex === idx
-                ? 'w-7 h-2 bg-neutral-900 dark:bg-white'
-                : 'w-2 h-2 bg-neutral-300 dark:bg-neutral-700 hover:bg-neutral-500'
-            }`}
-          />
+          <Link
+            key={slide.src}
+            href={slide.href}
+            title={slide.title}
+            className="group relative block w-full aspect-[2366/1732] rounded-xl lg:rounded-2xl overflow-hidden drop-shadow-md hover:drop-shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width={2366}
+              height={1732}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              className="block w-full h-full object-contain select-none transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              draggable={false}
+            />
+          </Link>
         ))}
       </div>
     </div>
