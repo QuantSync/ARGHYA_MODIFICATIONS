@@ -168,12 +168,12 @@ export const HomeCategoryBannerGrid: React.FC = () => {
           </Link>
         </div>
 
-        {/* 2-Column Grid for Image 2 (Anti-Tarnish Bracelets) and Image 3 (Combo) */}
+        {/* 2-Column Grid for Anti-Tarnish Bracelets and Anti-Tarnish Pendants */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 md:gap-5">
           {/* Card 1: Anti-Tarnish Bracelets -> Takes user to Anti-Tarnish Bracelets catalogue */}
           <Link
             href="/products?category=AntiTarnish&subcategory=Bracelets"
-            className="group block relative w-full aspect-[1024/662] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
+            className="group block relative w-full aspect-[1024/611] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
             title="Explore Anti-Tarnish Bracelets Collection"
           >
             <Image
@@ -186,18 +186,20 @@ export const HomeCategoryBannerGrid: React.FC = () => {
             <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-black/30 dark:group-hover:border-white/40 transition-colors pointer-events-none" />
           </Link>
 
-          {/* Card 2: Combo Earrings + Pendants -> Takes user to Hot Deals / Combo section */}
+          {/* Card 2: Anti-Tarnish Pendants -> Takes user to Anti-Tarnish Modern Pendants catalogue */}
           <Link
-            href="/products?category=HotDeals"
-            className="group block relative w-full aspect-[1024/664] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
-            title="Explore Combo - Earrings + Pendants"
+            href="/products?category=AntiTarnish&subcategory=ModernPendants"
+            className="group block relative w-full aspect-[1024/611] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
+            title="Explore Anti-Tarnish Modern Pendants Collection"
           >
-            <Image
-              src="/images/home/deal_combo_earrings_pendants.jpg"
-              alt="Combo Earrings + Pendants Starts from ₹199"
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.018]"
+            <img
+              src="/images/home/deal_anti_tarnish_pendants.jpg"
+              alt="Anti-Tarnish Modern Pendants Collection"
+              width={1024}
+              height={611}
+              decoding="async"
+              className="block w-full h-full object-cover object-center select-none transition-transform duration-500 ease-out scale-[1.01] group-hover:scale-[1.028]"
+              draggable={false}
             />
             <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-black/30 dark:group-hover:border-white/40 transition-colors pointer-events-none" />
           </Link>
