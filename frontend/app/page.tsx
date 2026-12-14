@@ -11,7 +11,7 @@ import { BuyNowChoiceModal } from '../components/modals/BuyNowChoiceModal';
 import { CODChoiceModal } from '../components/modals/CODChoiceModal';
 import { PayOnDeliveryModal } from '../components/modals/PayOnDeliveryModal';
 import { BannerSlideshow, BannerSlide, HOT_DEALS_COMBO_BANNER_SLIDE } from '../components/BannerSlideshow';
-import { HomeCategoryBannerGrid } from '../components/home/HomeCategoryBannerGrid';
+import { HomeCategoryBannerGrid, HomePromoBanners } from '../components/home/HomeCategoryBannerGrid';
 import { ComboSwipeBanner } from '../components/home/ComboSwipeBanner';
 import { Product } from '../lib/api';
 import { ScrollReveal } from '../components/animations/ScrollReveal';
@@ -185,18 +185,37 @@ export default function HomePage() {
         </p>
       </div>
 
-      <div className="space-y-12 sm:space-y-16">
-        {/* ── 2.5. Swiping Combo Ad Banners (Mobile centered swipe carousel / Laptop full-width 4-card strip) ── */}
-        <section className="relative z-10 w-full px-0 md:px-4 lg:px-6 pt-6 sm:pt-8">
+      <div className="space-y-10 sm:space-y-14">
+        {/* ── 3. Category Banner Grid (Anti-Tarnish 2x3 + 925 Pure Silver 3-col) ── */}
+        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+          <ScrollReveal direction="up" delay={0.05}>
+            <HomeCategoryBannerGrid />
+          </ScrollReveal>
+        </section>
+
+        {/* ── 4. HOT DEALS - UPTO 70% OFF + Swiping Combo Ad Banners (Mobile centered swipe / Laptop full-width) ── */}
+        <section className="relative z-10 w-full px-0 md:px-4 lg:px-6 space-y-4 sm:space-y-5">
+          <div className="text-center px-4">
+            <Link
+              href="/products?category=HotDeals"
+              className="inline-flex items-center justify-center gap-3 group"
+            >
+              <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
+              <h2 className="font-sans text-sm sm:text-base md:text-lg font-bold tracking-[0.25em] uppercase text-neutral-900 dark:text-neutral-100 group-hover:text-black dark:group-hover:text-white transition-colors">
+                HOT DEALS - UPTO 70% OFF
+              </h2>
+              <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
+            </Link>
+          </div>
           <ScrollReveal direction="up" delay={0.04}>
             <ComboSwipeBanner intervalMs={3500} />
           </ScrollReveal>
         </section>
 
-        {/* ── 3. Category Banner Grid (Anti-Tarnish, 925 Silver, Buy 2 @ 499, Hot Deals, Quality) ── */}
+        {/* ── 5. Additional Promo Banners (Buy 2 @ 499 + Hot Deals Combos Banner) ── */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up" delay={0.05}>
-            <HomeCategoryBannerGrid />
+            <HomePromoBanners />
           </ScrollReveal>
         </section>
 

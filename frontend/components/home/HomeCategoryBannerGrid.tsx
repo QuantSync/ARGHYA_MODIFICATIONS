@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 interface BannerCard {
@@ -17,12 +16,13 @@ interface BannerCard {
 
 const ANTI_TARNISH_CARDS: BannerCard[] = [
   {
-    id: 'anti-ethnic', 
+    id: 'anti-ethnic',
     title: 'ETHNIC',
     href: '/products?category=AntiTarnish&subcategory=AmericanDiamonds',
     imageSrc: '/images/anti_tarnish/banner_ethnic_ad.png',
     labelPosition: 'bottom-right',
     showNativeLabel: false, // Text "ETHNIC" is already embedded high-res in the image
+    objectPosition: 'object-[center_65%]',
     alt: 'Ethnic American Diamond Anti-Tarnish Jewelry Set',
   },
   {
@@ -52,6 +52,26 @@ const ANTI_TARNISH_CARDS: BannerCard[] = [
     labelPosition: 'top-right',
     showNativeLabel: true,
     alt: 'Handcrafted Oxidized Silver Traditional Earrings',
+  },
+  {
+    id: 'anti-bracelets',
+    title: 'BRACELETS',
+    href: '/products?category=AntiTarnish&subcategory=Bracelets',
+    imageSrc: '/images/home/deal_anti_tarnish_bracelets.png',
+    labelPosition: 'bottom-right',
+    showNativeLabel: false, // Text "BRACELETS" is already embedded high-res in the image
+    objectPosition: 'object-bottom',
+    alt: 'Anti-Tarnish Handcrafted Bracelets Collection',
+  },
+  {
+    id: 'anti-pendants',
+    title: 'PENDANTS',
+    href: '/products?category=AntiTarnish&subcategory=ModernPendants',
+    imageSrc: '/images/home/deal_anti_tarnish_pendants.jpg',
+    labelPosition: 'bottom-right',
+    showNativeLabel: false, // Text "PENDANTS" is already embedded high-res in the image
+    objectPosition: 'object-bottom',
+    alt: 'Anti-Tarnish Modern Pendants Collection',
   },
 ];
 
@@ -89,7 +109,7 @@ export const HomeCategoryBannerGrid: React.FC = () => {
   return (
     <div className="w-full max-w-6xl mx-auto space-y-8 sm:space-y-12 select-none">
       {/* ═══════════════════════════════════════════════════════
-          SECTION 1: ANTI - TARNISH (2x2 Grid from Image 1)
+          SECTION 1: ANTI - TARNISH (2x3 Grid — 2 cols on mobile & desktop)
           ═══════════════════════════════════════════════════════ */}
       <div className="space-y-3.5 sm:space-y-5">
         {/* Native Section Heading */}
@@ -106,7 +126,7 @@ export const HomeCategoryBannerGrid: React.FC = () => {
           </Link>
         </div>
 
-        {/* 2x2 Grid with exact 2:1 aspect ratio matching 1024x512 images */}
+        {/* 2-Column Grid for all 6 Anti-Tarnish subcategories (Ethnic, Kashmiri, Earrings, Oxidized, Bracelets, Pendants) */}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-5">
           {ANTI_TARNISH_CARDS.map((card) => {
             const positionClasses = {
@@ -120,19 +140,19 @@ export const HomeCategoryBannerGrid: React.FC = () => {
               <Link
                 key={card.id}
                 href={card.href}
-                className="group relative block w-full aspect-[2/1] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
+                title={card.alt}
+                className="group relative block w-full aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
               >
-                {/* Background Image - Object-cover with exact 2.05:1 aspect ratio ensures 100% visible products without vertical crop */}
-                <Image
+                <img
                   src={card.imageSrc}
                   alt={card.alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 600px"
-                  className={`object-cover ${card.objectPosition || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
+                  decoding="async"
+                  className={`block w-full h-full object-cover ${card.objectPosition || 'object-center'} scale-[1.015] transition-transform duration-500 ease-out group-hover:scale-[1.035] select-none`}
+                  draggable={false}
                 />
 
                 {/* Subtle Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 opacity-40 group-hover:opacity-65 transition-opacity duration-300" />
 
                 {/* Native Text Label (when image does not have text baked in) */}
                 {card.showNativeLabel && (
@@ -152,62 +172,7 @@ export const HomeCategoryBannerGrid: React.FC = () => {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION 2: HOT DEALS - UPTO 70% OFF (Image 2 & Image 3)
-          ═══════════════════════════════════════════════════════ */}
-      <div className="space-y-3.5 sm:space-y-5 pt-2 sm:pt-4">
-        <div className="text-center">
-          <Link
-            href="/products?category=HotDeals"
-            className="inline-flex items-center justify-center gap-3 group"
-          >
-            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
-            <h2 className="font-sans text-sm sm:text-base md:text-lg font-bold tracking-[0.25em] uppercase text-neutral-900 dark:text-neutral-100 group-hover:text-black dark:group-hover:text-white transition-colors">
-              HOT DEALS - UPTO 70% OFF
-            </h2>
-            <div className="h-px bg-neutral-300 dark:bg-neutral-700 w-8 sm:w-16 transition-all group-hover:w-12 sm:group-hover:w-20" />
-          </Link>
-        </div>
-
-        {/* 2-Column Grid for Anti-Tarnish Bracelets and Anti-Tarnish Pendants */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 md:gap-5">
-          {/* Card 1: Anti-Tarnish Bracelets -> Takes user to Anti-Tarnish Bracelets catalogue */}
-          <Link
-            href="/products?category=AntiTarnish&subcategory=Bracelets"
-            className="group block relative w-full aspect-[1024/611] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
-            title="Explore Anti-Tarnish Bracelets Collection"
-          >
-            <Image
-              src="/images/home/deal_anti_tarnish_bracelets.png"
-              alt="Anti-Tarnish Handcrafted Bracelets"
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.018]"
-            />
-            <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-black/30 dark:group-hover:border-white/40 transition-colors pointer-events-none" />
-          </Link>
-
-          {/* Card 2: Anti-Tarnish Pendants -> Takes user to Anti-Tarnish Modern Pendants catalogue */}
-          <Link
-            href="/products?category=AntiTarnish&subcategory=ModernPendants"
-            className="group block relative w-full aspect-[1024/611] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
-            title="Explore Anti-Tarnish Modern Pendants Collection"
-          >
-            <img
-              src="/images/home/deal_anti_tarnish_pendants.jpg"
-              alt="Anti-Tarnish Modern Pendants Collection"
-              width={1024}
-              height={611}
-              decoding="async"
-              className="block w-full h-full object-cover object-center select-none transition-transform duration-500 ease-out scale-[1.01] group-hover:scale-[1.028]"
-              draggable={false}
-            />
-            <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-black/30 dark:group-hover:border-white/40 transition-colors pointer-events-none" />
-          </Link>
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 3: 925 PURE SILVER (3 Cards from Image 1, 2, 3, 4)
+          SECTION 2: 925 PURE SILVER (3 Cards: Bracelets, Necklace, Anklets)
           ═══════════════════════════════════════════════════════ */}
       <div className="space-y-3.5 sm:space-y-5">
         {/* Native Section Heading */}
@@ -226,77 +191,50 @@ export const HomeCategoryBannerGrid: React.FC = () => {
 
         {/* 3-Column Grid for Bracelets, Necklace, Anklets with aspect-[3/4] */}
         <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
-          {PURE_SILVER_CARDS.map((card) => {
-            return (
-              <Link
-                key={card.id}
-                href={card.href}
-                className="group relative block w-full aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
-              >
-                {/* Background Image (High-Res Image 2, 3, 4) */}
-                <Image
-                  src={card.imageSrc}
-                  alt={card.alt}
-                  fill
-                  sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 400px"
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
-
-                {/* Subtle Hover Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
-
-                {/* Hover Border Ring */}
-                <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/50 transition-colors duration-300 pointer-events-none" />
-              </Link>
-            );
-          })}
+          {PURE_SILVER_CARDS.map((card) => (
+            <Link
+              key={card.id}
+              href={card.href}
+              title={card.alt}
+              className="group relative block w-full aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white cursor-pointer bg-neutral-100 dark:bg-neutral-900"
+            >
+              <img
+                src={card.imageSrc}
+                alt={card.alt}
+                decoding="async"
+                className="block w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02] select-none"
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
+              <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/50 transition-colors duration-300 pointer-events-none" />
+            </Link>
+          ))}
         </div>
       </div>
+    </div>
+  );
+};
 
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 4: BUY 2 AT ₹ 499 + FREE SURPRISE GIFTS
-          ═══════════════════════════════════════════════════════ */}
-      <div className="pt-2 sm:pt-4">
-        <Link
-          href="/products?category=HotDeals"
-          className="group block relative w-full aspect-[1024/199] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#470813] bg-[#380e0f] cursor-pointer"
-          title="Buy 2 at ₹499 + Free Surprise Gifts"
-        >
-          <Image
-            src="/images/home/buy2_at_499_banner.png"
-            alt="Buy 2 at ₹499 + Free Surprise Gifts"
-            fill
-            sizes="(max-width: 1024px) 100vw, 1200px"
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.012]"
-            priority
-          />
-          <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border-2 border-transparent group-hover:border-white/40 transition-colors pointer-events-none" />
-        </Link>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════
-          SECTION 5: HOT DEALS COMBOS BANNER (Christmas Combo Offer)
-          ═══════════════════════════════════════════════════════ */}
-      <div className="pt-2 sm:pt-4">
-        <Link
-          href="/products?category=HotDeals"
-          className="group block relative w-full aspect-[3072/1149] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#4c070a] bg-[#4c070a] cursor-pointer"
-          title="UPTO 60% OFF ON COMBOS — Hot Deals"
-        >
-          <img
-            src="/images/banners/banner_hot_deals_combos_3x.png"
-            srcSet="/images/banners/banner_hot_deals_combos.png 1024w, /images/banners/banner_hot_deals_combos_2x.png 2048w, /images/banners/banner_hot_deals_combos_3x.png 3072w"
-            sizes="(max-width: 1024px) 100vw, 1152px"
-            alt="UPTO 60% OFF ON COMBOS - Hot Deals"
-            width={3072}
-            height={1149}
-            decoding="async"
-            className="block w-full h-full object-contain select-none transition-transform duration-500 ease-out group-hover:scale-[1.008]"
-            draggable={false}
-          />
-          <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-transparent group-hover:border-white/30 transition-colors pointer-events-none" />
-        </Link>
-      </div>
+export const HomePromoBanners: React.FC = () => {
+  return (
+    <div className="w-full max-w-6xl mx-auto space-y-6 sm:space-y-8 select-none">
+      {/* BUY 2 AT ₹ 499 + FREE SURPRISE GIFTS */}
+      <Link
+        href="/products?category=HotDeals"
+        className="group block relative w-full aspect-[1024/199] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#470813] bg-[#380e0f] cursor-pointer"
+        title="Buy 2 at ₹499 + Free Surprise Gifts"
+      >
+        <img
+          src="/images/home/buy2_at_499_banner.png"
+          alt="Buy 2 at ₹499 + Free Surprise Gifts"
+          width={1024}
+          height={199}
+          decoding="async"
+          className="block w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.012] select-none"
+          draggable={false}
+        />
+        <div className="absolute inset-0 rounded-2xl sm:rounded-3xl border-2 border-transparent group-hover:border-white/40 transition-colors pointer-events-none" />
+      </Link>
     </div>
   );
 };

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface SwipeAdSlide {
   src: string;
@@ -219,31 +218,6 @@ export const ComboSwipeBanner: React.FC<ComboSwipeBannerProps> = ({
               );
             })}
           </div>
-
-          {/* Mobile Quick Arrow Controls */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goToPrev();
-            }}
-            aria-label="Previous combo banner"
-            className="absolute left-1.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/55 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              goToNext();
-            }}
-            aria-label="Next combo banner"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/55 text-white hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
-          >
-            <ChevronRight size={18} />
-          </button>
         </div>
 
         {/* Mobile Dot Indicators */}
