@@ -4455,30 +4455,30 @@ Floral radiance meets pearl elegance! Pairs the multi-layered Florielle Blossom 
 
   'infinity-grace-bracelet-and-pearl-bow-sparkle-studs': {
     id: 'hot-combo-011',
-    name: 'Infinity Grace Bracelet & Pearl Bow Sparkle Studs',
+    name: 'Infinity Grace Bracelet & Royal Pearl Crystal Hoops',
     slug: 'infinity-grace-bracelet-and-pearl-bow-sparkle-studs',
-    description: `*Infinity Grace Bracelet & Pearl Bow Sparkle Studs Combo*
+    description: `*Infinity Grace Bracelet & Royal Pearl Crystal Hoops Combo*
 
-Minimal grace with a playful pearl finish! Combines the sleek Infinity Grace Bracelet and the charming Pearl Bow Sparkle Studs for an everyday luxury combo at an unbeatable deal price.
+Minimal grace meets timeless pearl luxury! Combines the sleek Infinity Grace Bracelet and the radiant Royal Pearl Crystal Hoops for an everyday luxury combo at an unbeatable deal price.
 
 *Product Details:*
 • Brand: ARGHYA
-• Type: Bracelet & Bow Studs Combo
+• Type: Bracelet & Pearl Hoops Combo
 • Feature: Anti-Tarnish Coating & Skin-Friendly Finish
 • Finish: Premium Gold-Tone Polish
 
 *Combo Includes:*
 • 1 × Infinity Grace Bracelet
-• 1 Pair × Pearl Bow Sparkle Studs`,
+• 1 Pair × Royal Pearl Crystal Hoops`,
     price: 349.00,
     compare_at_price: 879.00,
     category: 'Hot Deals',
     subcategory: 'Combos',
     fabric: 'Anti-Tarnish Gold Finish',
-    craft_type: 'Infinity & Pearl Bow Combo',
+    craft_type: 'Infinity & Pearl Hoops Combo',
     images: [
       '/images/anti_tarnish_bracelets/infinity_grace_bracelet/infinity_grace_bracelet_1.png',
-      '/images/modern_earrings/pearl_bow_sparkle_studs/pearl_bow_sparkle_studs_1.png',
+      '/images/modern_earrings/royal_pearl_crystal_hoops/royal_pearl_crystal_hoops_1.png',
     ],
     sizes: ['Free Size'],
     razorpay_url: 'https://rzp.io/rzp/infinitybraceletpearlstudscomb',
